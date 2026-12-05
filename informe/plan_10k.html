@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Plan motero 30 días: de 5.481 a 10.000 seguidores</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --navy: #0f1b2d; --navy2: #172a45; --ink: #1d2433; --muted: #5d6779; --line: #e3e7ee; --bg: #f6f7fa;
+    --orange: #ff6b1a; --orange-soft: #fff0e6;
+    --ruta: #2f7cf6; --real: #ff6b1a; --frase: #8b5cf6; --ing: #16a36a; --humor: #f2b705; --moto: #e0457b; --ia: #0bb5c9; --hist: #8a93a3;
+  }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { margin: 0; padding: 0; background: #fff; color: var(--ink);
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; }
+  .page { width: 210mm; height: 297mm; padding: 16mm 15mm 14mm; position: relative; overflow: hidden; page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  .num { position: absolute; bottom: 8mm; right: 15mm; font-size: 8.5pt; color: var(--muted); }
+  .brand { position: absolute; bottom: 8mm; left: 15mm; font-size: 8.5pt; color: var(--muted); }
+  .kicker { font-size: 9pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--orange); margin-bottom: 4px; }
+  h1 { font-size: 26pt; line-height: 1.1; margin: 0 0 6px; color: var(--navy); }
+  h2 { font-size: 15pt; margin: 16px 0 8px; color: var(--navy); }
+  h3 { font-size: 11.5pt; margin: 0 0 4px; color: var(--navy); }
+  p { margin: 0 0 8px; }
+  .lead { font-size: 12pt; color: var(--muted); margin-bottom: 14px; }
+  b, strong { color: var(--navy); }
+
+  .cover { background: radial-gradient(circle at 85% 15%, #2a4a7a 0, var(--navy) 55%); color: #fff; padding: 22mm 18mm; }
+  .cover .kicker { color: #ffb38a; }
+  .cover h1 { color: #fff; font-size: 38pt; margin-top: 18mm; }
+  .cover .sub { font-size: 14pt; color: #c9d4e6; max-width: 150mm; }
+  .cover .handle { display: inline-block; margin-top: 10mm; padding: 6px 14px; border: 1px solid #ffffff44; border-radius: 99px; font-weight: 600; }
+  .bigjump { display: flex; align-items: center; gap: 10mm; margin-top: 22mm; }
+  .bigjump .n { font-size: 46pt; font-weight: 800; line-height: 1; }
+  .bigjump .l { font-size: 10pt; color: #9fb0c9; text-transform: uppercase; letter-spacing: .1em; }
+  .bigjump .arrow { font-size: 34pt; color: var(--orange); }
+  .bar { height: 14px; border-radius: 99px; background: #ffffff22; overflow: hidden; margin-top: 10mm; }
+  .bar > div { height: 100%; background: linear-gradient(90deg, var(--orange), #ffb347); }
+  .barcap { display: flex; justify-content: space-between; font-size: 9.5pt; color: #9fb0c9; margin-top: 5px; }
+  .cover .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16mm; }
+  .cover .tags span { background: #ffffff14; border: 1px solid #ffffff2a; border-radius: 99px; padding: 5px 12px; font-size: 9.5pt; color: #dfe7f3; }
+  .cover .foot { position: absolute; bottom: 18mm; left: 18mm; right: 18mm; display: flex; justify-content: space-between; color: #9fb0c9; font-size: 9.5pt; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+  .card { background: var(--bg); border-radius: 12px; padding: 12px 13px; }
+  .card.dark { background: var(--navy); color: #fff; }
+  .card.dark b, .card.dark h3 { color: #fff; }
+  .stat { font-size: 24pt; font-weight: 800; color: var(--navy); line-height: 1.05; }
+  .card.dark .stat { color: #fff; }
+  .cap { font-size: 9pt; color: var(--muted); }
+  .card.dark .cap { color: #b7c3d6; }
+  .accent { color: var(--orange) !important; }
+
+  .steps { counter-reset: s; list-style: none; padding: 0; margin: 0; }
+  .steps li { counter-increment: s; display: flex; gap: 11px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .steps li:last-child { border-bottom: 0; }
+  .steps li::before { content: counter(s); flex: 0 0 26px; height: 26px; border-radius: 50%; background: var(--orange); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 10.5pt; }
+
+  .callout { border-left: 5px solid var(--orange); background: var(--orange-soft); border-radius: 0 10px 10px 0; padding: 10px 13px; margin: 12px 0; }
+  .callout.blue { border-color: var(--ruta); background: #eaf2ff; }
+  .callout.green { border-color: var(--ing); background: #e7f7ef; }
+  .callout.cyan { border-color: var(--ia); background: #e4f8fb; }
+
+  .hbar { display: grid; grid-template-columns: 52mm 1fr 20mm; align-items: center; gap: 8px; margin: 10px 0; font-size: 9.5pt; }
+  .hbar .t { line-height: 1.2; }
+  .hbar .t span { display: block; color: var(--muted); font-size: 8.5pt; }
+  .hbar .track { height: 18px; background: var(--bg); border-radius: 6px; overflow: hidden; }
+  .hbar .fill { height: 100%; border-radius: 6px; background: var(--ruta); display: flex; align-items: center; justify-content: flex-end; padding-right: 6px; color: #fff; font-size: 8.5pt; font-weight: 700; }
+  .hbar .fill.top { background: linear-gradient(90deg, var(--orange), #ffa04d); }
+  .hbar .v { font-weight: 700; color: var(--navy); text-align: right; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 8.5pt; font-weight: 700; background: #e7f7ef; color: #0e7a4e; }
+  .pill.zero { background: #fdeceb; color: #b4372e; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+  th { text-align: left; background: var(--navy); color: #fff; padding: 7px 8px; font-weight: 600; }
+  th:first-child { border-radius: 8px 0 0 0; } th:last-child { border-radius: 0 8px 0 0; }
+  td { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:nth-child(even) td { background: #fafbfc; }
+
+  .funnel { display: flex; flex-direction: column; align-items: center; gap: 5px; margin: 8px 0 4px; }
+  .funnel .f { color: #fff; text-align: center; padding: 9px 0; border-radius: 8px; font-weight: 700; font-size: 11pt; }
+  .funnel .f span { display: block; font-size: 8.5pt; font-weight: 500; opacity: .9; }
+
+  .icrow { display: flex; gap: 10px; align-items: flex-start; }
+  .icrow .ic { flex: 0 0 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; font-size: 18pt; background: #fff; box-shadow: 0 1px 0 var(--line); }
+
+  .phone { width: 78mm; border: 3px solid var(--navy); border-radius: 26px; padding: 14px 12px 16px; background: #fff; margin: 0 auto; }
+  .phone .row { display: flex; align-items: center; gap: 10px; }
+  .phone .av { width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, var(--orange), var(--frase)); }
+  .phone .bio { font-size: 9pt; line-height: 1.4; margin-top: 8px; }
+  .phone .hl { display: flex; gap: 5px; margin-top: 10px; }
+  .phone .hl div { flex: 1; text-align: center; font-size: 6.8pt; color: var(--muted); }
+  .phone .hl i { display: block; width: 28px; height: 28px; border-radius: 50%; margin: 0 auto 3px; border: 2px solid var(--line); background: var(--bg); }
+
+  .check { list-style: none; padding: 0; margin: 0; }
+  .check li { padding: 6px 0 6px 28px; position: relative; border-bottom: 1px dashed var(--line); }
+  .check li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 15px; height: 15px; border: 2px solid var(--orange); border-radius: 4px; }
+  .check li.done::before { background: var(--ing); border-color: var(--ing); }
+  .check li.done::after { content: "✓"; position: absolute; left: 5px; top: 5px; color: #fff; font-weight: 800; font-size: 9pt; }
+
+  .serie { border-radius: 12px; padding: 10px 12px; color: #fff; }
+  .serie .pct { font-size: 18pt; font-weight: 800; line-height: 1; }
+  .serie h3 { color: #fff; margin: 4px 0; font-size: 10.5pt; }
+  .serie p { font-size: 8.8pt; margin: 0 0 6px; opacity: .95; }
+  .serie .ej { background: #ffffff26; border-radius: 8px; padding: 5px 8px; font-size: 8.6pt; }
+  .mix { display: flex; height: 26px; border-radius: 8px; overflow: hidden; margin: 6px 0 4px; }
+  .mix div { color: #fff; font-size: 8pt; font-weight: 700; display: grid; place-items: center; }
+
+  .timeline { display: grid; grid-template-columns: 1.1fr 1.6fr 1.6fr 1.1fr; margin: 10px 0 6px; }
+  .timeline .seg { padding: 10px 10px 12px; color: #fff; }
+  .timeline .seg:first-child { border-radius: 12px 0 0 12px; } .timeline .seg:last-child { border-radius: 0 12px 12px 0; }
+  .timeline .t { font-size: 8.5pt; opacity: .85; font-weight: 700; letter-spacing: .06em; }
+  .timeline h3 { color: #fff; font-size: 11pt; margin: 2px 0 4px; }
+  .timeline p { font-size: 8.8pt; margin: 0; }
+
+  .shot { border-radius: 12px; background: var(--bg); padding: 10px 12px; border-top: 5px solid var(--ruta); }
+  .shot .sn { font-size: 8.5pt; font-weight: 800; color: var(--orange); letter-spacing: .08em; }
+  .shot h3 { margin: 2px 0 4px; }
+  .shot p { font-size: 9pt; margin: 0 0 4px; }
+  .shot .why { font-size: 8.5pt; color: var(--muted); }
+
+  .vs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .vs .opt { border-radius: 12px; padding: 12px; background: var(--bg); border: 2px solid transparent; }
+  .vs .opt.win { border-color: var(--ing); background: #e7f7ef; }
+  .vs .opt .badge { display: inline-block; font-size: 8pt; font-weight: 800; padding: 2px 8px; border-radius: 99px; background: var(--ing); color: #fff; margin-bottom: 4px; }
+  .vs .opt .badge.no { background: #d9443a; }
+  .vs .opt .badge.mid { background: #c99500; }
+  .meter { height: 8px; border-radius: 99px; background: #e3e7ee; overflow: hidden; margin: 3px 0 7px; }
+  .meter div { height: 100%; background: var(--ing); }
+  .ml { font-size: 8.3pt; color: var(--muted); }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 8.5pt; margin: 2px 0 8px; }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .legend i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+  .week { margin-bottom: 9px; }
+  .week .wh { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+  .week .wh b { font-size: 10.5pt; }
+  .week .wh span { font-size: 8.5pt; color: var(--muted); }
+  .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+  .day { border-radius: 8px; padding: 6px 6px 7px; background: var(--bg); border-top: 4px solid var(--hist); min-height: 50mm; font-size: 8.5pt; line-height: 1.3; }
+  .day .d { font-weight: 800; color: var(--navy); font-size: 8.5pt; }
+  .day .fest { display: block; font-size: 7pt; font-weight: 800; color: #d9443a; }
+  .day .tag { display: inline-block; margin: 3px 0; padding: 1px 6px; border-radius: 99px; color: #fff; font-size: 7pt; font-weight: 700; }
+  .day .vo { display: inline-block; font-size: 6.8pt; font-weight: 800; color: var(--ing); }
+  .day.empty { background: transparent; border-top-color: transparent; }
+  .day.ruta { border-top-color: var(--ruta); } .day.ruta .tag { background: var(--ruta); }
+  .day.real { border-top-color: var(--real); } .day.real .tag { background: var(--real); }
+  .day.frase { border-top-color: var(--frase); } .day.frase .tag { background: var(--frase); }
+  .day.ingc { border-top-color: var(--ing); } .day.ingc .tag { background: var(--ing); }
+  .day.humor { border-top-color: var(--humor); } .day.humor .tag { background: #c99500; }
+  .day.moto { border-top-color: var(--moto); } .day.moto .tag { background: var(--moto); }
+  .day.ia { border-top-color: var(--ia); } .day.ia .tag { background: var(--ia); }
+  .day.hist { border-top-color: var(--hist); } .day.hist .tag { background: var(--hist); }
+  .day.big { background: #eaf2ff; }
+
+  .clock { display: grid; grid-template-columns: 26mm 1fr; }
+  .clock .tm { font-weight: 800; color: var(--orange); padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .clock .tx { padding: 8px 0; border-bottom: 1px solid var(--line); }
+
+  .no { display: flex; gap: 10px; align-items: flex-start; padding: 8px 11px; border-radius: 10px; background: #fdeceb; margin-bottom: 6px; font-size: 9.8pt; }
+  .no .x { flex: 0 0 24px; height: 24px; border-radius: 50%; background: #d9443a; color: #fff; display: grid; place-items: center; font-weight: 800; }
+  .yes { display: flex; gap: 10px; align-items: flex-start; padding: 8px 11px; border-radius: 10px; background: #e7f7ef; margin-bottom: 6px; font-size: 9.8pt; }
+  .yes .x { flex: 0 0 24px; height: 24px; border-radius: 50%; background: var(--ing); color: #fff; display: grid; place-items: center; font-weight: 800; }
+</style>
+</head>
+<body>
+
+<!-- 1. PORTADA -->
+<section class="page cover">
+  <div class="kicker">Plan de crecimiento motero · 30 días</div>
+  <h1>De 5.481 a 10.000 seguidores</h1>
+  <p class="sub">Plan hecho a tu medida: rodando en Yopal sin gastar en viajes, con tus frases como motor, tu propia voz y contenido de IA y edición que además te trae clientes.</p>
+  <div class="handle">@soydiegoorthiz · Diego Orthiz | Creador Biker</div>
+
+  <div class="bigjump">
+    <div><div class="n">5.481</div><div class="l">seguidores hoy</div></div>
+    <div class="arrow">➜</div>
+    <div><div class="n" style="color:#ffb38a">10.000</div><div class="l">meta</div></div>
+    <div><div class="n" style="font-size:30pt">+4.519</div><div class="l">en 30 días · ~150 al día</div></div>
+  </div>
+  <div class="bar"><div style="width:54.8%"></div></div>
+  <div class="barcap"><span>Hoy vas en el 55 % del camino</span><span>9 nov – 8 dic 2026</span></div>
+
+  <div class="tags"><span>💬 Frases en moto</span><span>🏍️ Yopal en moto</span><span>🎙️ Tu propia voz</span><span>🤖 IA y edición</span><span>🤝 Alianzas con empresas</span></div>
+
+  <div class="foot"><span>Datos: estadísticas de Instagram de tus reels, consultadas el 7 de noviembre de 2026</span><span>Preparado para Diego Orthiz</span></div>
+</section>
+
+<!-- 2. RESUMEN -->
+<section class="page">
+  <div class="kicker">En una página</div>
+  <h1>El plan, resumido</h1>
+  <p class="lead">Si solo lees una página, que sea esta.</p>
+
+  <div class="grid3" style="margin-bottom:12px">
+    <div class="card"><div class="stat">89.300</div><div class="cap">visualizaciones en tus últimos 17 reels</div></div>
+    <div class="card"><div class="stat">26</div><div class="cap">seguidores nuevos que salieron de esas vistas</div></div>
+    <div class="card dark"><div class="stat accent">0,3</div><div class="cap">seguidores por cada 1.000 vistas. La meta es subirlo a 3–5</div></div>
+  </div>
+
+  <ol class="steps">
+    <li><div><b>La meta:</b> +4.519 seguidores entre el 9 de noviembre y el 8 de diciembre de 2026, unos 150 al día.</div></li>
+    <li><div><b>Tu arma son las frases:</b> tus dos reels más vistos (47.558 y 12.270 visualizaciones) son frases sinceras grabadas en moto. Serán el 35 % de lo que publiques.</div></li>
+    <li><div><b>Sin viajar:</b> todo se graba en Yopal y alrededores. Convertimos el presupuesto bajo en contenido: la serie <b>"Rodar barato"</b>, rutas y planes con menos de $20.000 de gasolina.</div></li>
+    <li><div><b>Tu voz, no una voz de IA:</b> la gente sigue a personas. Narrar con tu voz es lo que más puede subir tus seguidores por cada 1.000 vistas.</div></li>
+    <li><div><b>IA y edición, un día fijo:</b> los miércoles. Atrae a otro público (creadores y negocios) y muestra tu trabajo a posibles clientes.</div></li>
+    <li><div><b>Las alianzas se quedan:</b> son tu ingreso. Publícalas sin quitarle el día a tu contenido biker.</div></li>
+    <li><div><b>Siendo honestos:</b> 10.000 en 30 días exige 2 o 3 reels de más de 300.000 visualizaciones. Si no pasa, este plan te deja entre <b>6.000 y 7.000</b> este mes y en 10.000 en <b>60–90 días</b>.</div></li>
+  </ol>
+
+  <h2>Tu semana tipo</h2>
+  <div class="grid4">
+    <div class="card"><div class="stat">6</div><div class="cap">reels a la semana, de lunes a sábado</div></div>
+    <div class="card"><div class="stat">2</div><div class="cap">salidas a grabar por Yopal (una de día, una al atardecer)</div></div>
+    <div class="card"><div class="stat">1</div><div class="cap">reel de IA o edición, los miércoles</div></div>
+    <div class="card"><div class="stat">3</div><div class="cap">historias al día, en ruta o editando</div></div>
+  </div>
+  <div class="brand">Plan motero 30 días · @soydiegoorthiz</div><div class="num">2</div>
+</section>
+
+<!-- 3. DÓNDE ESTÁS -->
+<section class="page">
+  <div class="kicker">Diagnóstico</div>
+  <h1>Dónde estás hoy</h1>
+  <p class="lead">Un solo reel trajo más público que los otros 16 juntos. Ya sabes hacer lo que se vuelve viral entre moteros: hay que repetirlo a propósito.</p>
+
+  <h3>Visualizaciones por reel (3 sep – 21 oct 2026) y seguidores que trajo cada uno</h3>
+  <div style="margin:8px 0 14px">
+    <div class="hbar"><div class="t">Tengo frío y miedo<span>27 sep · frase rodando con lluvia</span></div><div class="track"><div class="fill top" style="width:100%">98 % no te seguía</div></div><div class="v">47.558 <span class="pill">+10</span></div></div>
+    <div class="hbar"><div class="t">Si tan solo me vieran enamorado<span>8 sep · frase en la cascada</span></div><div class="track"><div class="fill top" style="width:25.8%"></div></div><div class="v">12.270 <span class="pill">+4</span></div></div>
+    <div class="hbar"><div class="t">Y que soporten<span>3 sep · humor motero</span></div><div class="track"><div class="fill" style="width:14.1%"></div></div><div class="v">6.685 <span class="pill zero">0</span></div></div>
+    <div class="hbar"><div class="t">Gastar gasolina…<span>8 sep · frase en ruta</span></div><div class="track"><div class="fill" style="width:7.9%"></div></div><div class="v">3.769 <span class="pill">+1</span></div></div>
+    <div class="hbar"><div class="t">No lleves a todo el mundo…<span>7 sep · frase en ruta</span></div><div class="track"><div class="fill" style="width:7.6%"></div></div><div class="v">3.592 <span class="pill">+1</span></div></div>
+    <div class="hbar"><div class="t">Salto de Candelas<span>13 sep · destino</span></div><div class="track"><div class="fill" style="width:5.5%"></div></div><div class="v">2.623 <span class="pill">+2</span></div></div>
+    <div class="hbar"><div class="t">Si ese niño me viera hoy<span>21 oct · hecho con IA, con anuncio</span></div><div class="track"><div class="fill" style="width:4.9%"></div></div><div class="v">2.311 <span class="pill">+6</span></div></div>
+    <div class="hbar"><div class="t">Buenos días gente<span>5 sep</span></div><div class="track"><div class="fill" style="width:4.1%"></div></div><div class="v">1.970 <span class="pill">+1</span></div></div>
+    <div class="hbar"><div class="t">Los otros 9 reels<span>sep – oct</span></div><div class="track"><div class="fill" style="width:2%;background:#b9c2d0"></div></div><div class="v">650–1.900 <span class="pill zero">0–1</span></div></div>
+  </div>
+
+  <div class="grid3">
+    <div class="card"><div class="stat">5 de 8</div><div class="cap">de tus reels más vistos son frases grabadas en moto: es tu formato más fuerte</div></div>
+    <div class="card"><div class="stat">+6</div><div class="cap">seguidores del reel hecho con IA con solo 2.311 vistas: la IA ya te funciona</div></div>
+    <div class="card"><div class="stat">~50 %</div><div class="cap">de tus vistas en octubre ya eran de seguidores: Instagram dejó de mostrarte a moteros nuevos</div></div>
+  </div>
+  <div class="brand">Plan motero 30 días · @soydiegoorthiz</div><div class="num">3</div>
+</section>
+
+<!-- 4. CÓMO PIENSA EL MOTERO -->
+<section class="page">
+  <div class="kicker">El público motero</div>
+  <h1>Por qué un motero comparte un video</h1>
+  <p class="lead">Un motero no comparte "contenido": comparte lo que dice algo de él. Cada reel tiene que activar al menos uno de estos 5 motivos.</p>
+
+  <div class="grid2">
+    <div class="card icrow"><div class="ic">🤝</div><div><h3>1. "Esto es tan de moteros"</h3><p class="cap">Lo que todos vivieron y nadie dice: frío, lluvia, miedo, la mamá preocupada. Lo comparten en el grupo de WhatsApp de la rodada. <b>Tu prueba: "Tengo frío y miedo", 437 compartidos.</b></p></div></div>
+    <div class="card icrow"><div class="ic">💬</div><div><h3>2. "Eso es lo que yo siento"</h3><p class="cap">Una frase que el motero no sabe decir y tú sí. La manda a su pareja o a su parche. <b>Tu prueba: "Si tan solo me vieran enamorado", 78 compartidos.</b></p></div></div>
+    <div class="card icrow"><div class="ic">🧰</div><div><h3>3. "Me sirve"</h3><p class="cap">Cuánto gastas en gasolina, un plan barato para el fin de semana, cómo cuidar la moto. Lo guardan para después.</p></div></div>
+    <div class="card icrow"><div class="ic">😂</div><div><h3>4. "Este es usted, parce"</h3><p class="cap">Humor interno: tipos de moteros, la pasajera, el que siempre llega tarde a la rodada. Se comparte para etiquetar a un amigo.</p></div></div>
+    <div class="card icrow"><div class="ic">🌅</div><div><h3>5. "Orgullo llanero"</h3><p class="cap">Atardeceres de sabana, las calles de Yopal, el río Cravo Sur. La gente de Casanare lo comparte porque es su tierra.</p></div></div>
+    <div class="card dark"><h3>Lo que NO comparte un motero</h3><p class="cap" style="margin:0">Frases genéricas sobre un fondo cualquiera, videos sin lugar ni historia, y velocidad o piques en vía pública: algunos dan vistas, pero alejan a las marcas y a los moteros serios.</p></div>
+  </div>
+
+  <div class="callout" style="margin-top:12px"><b>Tu ventaja como creador:</b> en el nicho motero casi todos muestran velocidad y pose. Tú muestras lo que se <b>siente</b> rodando, y además eres ingeniero civil y sabes editar con IA. Esa mezcla no la tiene casi nadie en los Llanos.</div>
+  <div class="brand">Plan motero 30 días · @soydiegoorthiz</div><div class="num">4</div>
+</section>
+
+<!-- 5. EL PROBLEMA -->
+<section class="page">
+  <div class="kicker">Lo que falla</div>
+  <h1>Por qué los moteros te ven pero no te siguen</h1>
+  <p class="lead">Así se fue perdiendo la gente en tu reel más visto, "Tengo frío y miedo":</p>
+
+  <div class="funnel">
+    <div class="f" style="width:100%; background:var(--navy)">47.558 visualizaciones<span>el reel llegó muy lejos</span></div>
+    <div class="f" style="width:82%; background:var(--navy2)">31.942 personas distintas lo vieron</div>
+    <div class="f" style="width:56%; background:var(--ruta)">3.407 interactuaron<span>like, comentario, guardar o compartir</span></div>
+    <div class="f" style="width:30%; background:var(--orange)">10 visitaron tu perfil</div>
+    <div class="f" style="width:22%; background:#d9443a">10 te siguieron</div>
+  </div>
+  <p class="cap" style="text-align:center">El motero sintió la frase, pero no supo quién la decía ni qué venía después.</p>
+
+  <h2>Las 4 causas</h2>
+  <div class="grid2">
+    <div class="card"><h3>1. No te ven ni te escuchan</h3><p class="cap">Tus frases van solo en texto, sin tu cara ni tu voz. La frase se queda en la memoria, pero el autor no. La gente sigue a personas, no a textos.</p></div>
+    <div class="card"><h3>2. Cada reel es un video suelto</h3><p class="cap">No hay "parte 2" ni series con número. Un motero sigue a quien le promete algo para mañana.</p></div>
+    <div class="card"><h3>3. No pides que te sigan</h3><p class="cap">Ningún reel termina con "Mañana subo otra frase como esta. Sígueme".</p></div>
+    <div class="card"><h3>4. Mezcla sin orden</h3><p class="cap">Frases, clientes, IA y humor salen sin un patrón, y quien llega no sabe qué esperar. La solución no es quitar nada, sino darle a cada tipo su día fijo.</p></div>
+  </div>
+  <div class="brand">Plan motero 30 días · @soydiegoorthiz</div><div class="num">5</div>
+</section>
+
+<!-- 6. NÚMEROS -->
+<section class="page">
+  <div class="kicker">La meta en números</div>
+  <h1>¿Cuántas vistas hacen falta?</h1>
+  <p class="lead">Todo depende de cuántos seguidores consigues por cada 1.000 vistas. Por eso el plan ataca primero esa cifra.</p>
+
+  <div class="grid3" style="margin-bottom:10px">
+    <div class="card"><div class="cap">Con tu tasa actual (0,3 por 1.000)</div><div class="stat">15,5 M</div><div class="cap">de vistas para +4.519. Imposible en un mes.</div></div>
+    <div class="card"><div class="cap">Con 3 por 1.000</div><div class="stat">1,5 M</div><div class="cap">de vistas. Difícil, pero posible con 2–3 virales.</div></div>
+    <div class="card dark"><div class="cap">Con 5 por 1.000</div><div class="stat accent">900 mil</div><div class="cap">de vistas. Es la meta del plan: tu voz + series + pedir el follow.</div></div>
+  </div>
+
+  <h3>Tres escenarios para los 30 días</h3>
+  <svg viewBox="0 0 640 300" width="100%" style="margin:4px 0 2px">
+    <g font-family="Segoe UI, Arial" font-size="11" fill="#5d6779">
+      <line x1="60" y1="50.9" x2="600" y2="50.9" stroke="#ff6b1a" stroke-dasharray="5 4"/>
+      <text x="66" y="44" fill="#ff6b1a" font-weight="700">Meta: 10.000 seguidores</text>
+      <line x1="60" y1="260" x2="600" y2="260" stroke="#e3e7ee"/>
+      <line x1="60" y1="155.5" x2="600" y2="155.5" stroke="#eef1f5"/>
+      <text x="52" y="264" text-anchor="end">5.000</text>
+      <text x="52" y="159" text-anchor="end">7.500</text>
+      <text x="52" y="55" text-anchor="end">10.000</text>
+      <text x="60" y="282" text-anchor="middle">9 nov</text>
+      <text x="190" y="282" text-anchor="middle">15 nov</text>
+      <text x="320" y="282" text-anchor="middle">22 nov</text>
+      <text x="450" y="282" text-anchor="middle">29 nov</text>
+      <text x="580" y="282" text-anchor="middle">8 dic</text>
+    </g>
+    <polyline fill="none" stroke="#b9c2d0" stroke-width="3" points="60,239.9 190,234.9 320,229.5 450,223.6 580,218.2"/>
+    <polyline fill="none" stroke="#2f7cf6" stroke-width="3" points="60,239.9 190,228.6 320,214 450,197.3 580,180.5"/>
+    <polyline fill="none" stroke="#ff6b1a" stroke-width="4" points="60,239.9 190,209.8 320,168 450,113.6 580,50.9"/>
+    <g fill="#fff" stroke-width="3">
+      <circle cx="580" cy="218.2" r="5" stroke="#b9c2d0"/><circle cx="580" cy="180.5" r="5" stroke="#2f7cf6"/><circle cx="580" cy="50.9" r="6" stroke="#ff6b1a"/>
+    </g>
+    <g font-family="Segoe UI, Arial" font-size="12" font-weight="700">
+      <text x="590" y="222" fill="#8a93a3">6.000</text>
+      <text x="590" y="184" fill="#2f7cf6">6.900</text>
+      <text x="590" y="70" fill="#ff6b1a">10.000</text>
+    </g>
+  </svg>
+
+  <table>
+    <tr><th>Escenario</th><th>Qué tiene que pasar</th><th>Vistas en el mes</th><th>Llegas a</th></tr>
+    <tr><td><b style="color:#8a93a3">Conservador</b></td><td>Cumples el calendario, ningún reel se vuelve viral (unas 8.000 vistas de media)</td><td>~180 mil</td><td><b>~6.000</b></td></tr>
+    <tr><td><b style="color:#2f7cf6">Probable</b></td><td>Una frase pasa de 150.000 vistas y el resto ronda las 10.000</td><td>~360 mil</td><td><b>~6.900</b></td></tr>
+    <tr><td><b class="accent">Ambicioso</b></td><td>2–3 reels pasan de 300.000 y conviertes 4–5 por cada 1.000</td><td>~1,1 M</td><td><b>10.000</b></td></tr>
+  </table>
+  <p class="cap" style="margin-top:6px">Estimaciones a partir de tus datos de septiembre y octubre. No son una garantía: el algoritmo decide cuánto se mueve cada reel.</p>
+  <div class="brand">Plan motero 30 días · @soydiegoorthiz</div><div class="num">6</div>
+</section>
+
+<!-- 7. PERFIL -->
+<section class="page">
+  <div class="kicker">Tu perfil · ya ajustado</div>
+  <h1>Tu perfil queda como está, con 3 destacadas nuevas</h1>
+  <p class="lead">Tu nombre "Diego Orthiz | Creador Biker" y tu biografía funcionan: dicen motero, ingeniero, IA y alianzas. Solo faltaba que las destacadas lo mostraran.</p>
+
+  <div style="display:grid; grid-template-columns: 1fr 82mm; gap: 14px; align-items:start">
+    <ul class="check">
+      <li class="done"><b>Destacada "Rodando 🏍️" creada</b> con 5 historias tuyas en moto y tu foto con la moto de portada.</li>
+      <li class="done"><b>Destacada "Alianzas 🤝" creada</b> con ServiPiscinas, el antes y después de edición y la marca EJEAS. Va con el "Alianzas y colaboraciones 👇" de tu biografía.</li>
+      <li class="done"><b>Destacada "IA y Edición 🤖" creada</b> con tu historia editando con IA, el antes y después y el reel hecho con IA.</li>
+      <li><b>Fija tus 3 mejores reels desde el celular</b> (Instagram web no lo permite): abre cada reel → los 3 puntos → <b>"Fijar en tu perfil"</b>. Fija en este orden: Salto de Candelas, Enamorado y por último Tengo frío y miedo, que quedará primero.</li>
+      <li><b>Ordena tus destacadas:</b> en el celular puedes dejar Rodando, Alianzas e IA y Edición al principio, antes de Gym y Famosos.</li>
+      <li><b>Añade historias nuevas</b> a cada destacada cada semana. Una destacada viva genera confianza en marcas y clientes.</li>
+    </ul>
+    <div class="phone">
+      <div class="row"><div class="av"></div><div style="font-size:9pt"><b>soydiegoorthiz</b><br><span class="cap">5.482 seguidores</span></div></div>
+      <div class="bio"><b>Diego Orthiz | Creador Biker</b><br>Motero 🏍️ | Ingeniero Civil 👷🏻‍♂️<br>Marketing Digital, IA &amp; Diseño 🤖💻<br>Documentando rutas por Colombia<br>Alianzas y colaboraciones 👇</div>
+      <div class="hl"><div><i style="border-color:var(--ruta)"></i>Rodando</div><div><i style="border-color:var(--orange)"></i>Alianzas</div><div><i style="border-color:var(--ia)"></i>IA y Edición</div><div><i></i>Gym</div><div><i></i>Famosos</div></div>
+    </div>
+  </div>
+
+  <div class="callout green" style="margin-top:14px"><b>Por qué tu biografía funciona:</b> cuenta tu historia completa (motero que sabe de IA y marketing) y deja claro que haces alianzas. Así un motero entiende tu contenido y una empresa entiende que puede contratarte. Las dos cosas te convienen.</div>
+  <div class="brand">Plan motero 30 días · @soydiegoorthiz</div><div class="num">7</div>
+</section>
+
+<!-- 8. VOZ -->
+<section class="page">
+  <div class="kicker">Mi recomendación</div>
+  <h1>¿Narrar con tu voz o con una voz de IA?</h1>
+  <p class="lead"><b>Usa tu propia voz.</b> Es el cambio que más puede subir tus seguidores por cada 1.000 vistas, que es exactamente tu problema.</p>
+
+  <div class="vs">
+    <div class="opt win"><span class="badge">RECOMENDADA</span><h3>🎙️ Tu propia voz</h3>
+      <div class="ml">Conexión con el motero</div><div class="meter"><div style="width:95%"></div></div>
+      <div class="ml">Convierte vistas en seguidores</div><div class="meter"><div style="width:90%"></div></div>
+      <div class="ml">Confianza de marcas y clientes</div><div class="meter"><div style="width:90%"></div></div>
+      <p class="cap">Te reconocen. La frase deja de ser "una frase de internet" y pasa a ser tuya.</p></div>
+    <div class="opt"><span class="badge mid">PARA ALGUNAS</span><h3>💬 Solo texto + música</h3>
+      <div class="ml">Conexión con el motero</div><div class="meter"><div style="width:55%;background:#c99500"></div></div>
+      <div class="ml">Convierte vistas en seguidores</div><div class="meter"><div style="width:30%;background:#c99500"></div></div>
+      <div class="ml">Confianza de marcas y clientes</div><div class="meter"><div style="width:45%;background:#c99500"></div></div>
+      <p class="cap">Es tu formato actual: viraliza, pero casi no trae seguidores (10 de 47.558).</p></div>
+    <div class="opt"><span class="badge no">NO RECOMENDADA</span><h3>🤖 Voz de IA</h3>
+      <div class="ml">Conexión con el motero</div><div class="meter"><div style="width:20%;background:#d9443a"></div></div>
+      <div class="ml">Convierte vistas en seguidores</div><div class="meter"><div style="width:15%;background:#d9443a"></div></div>
+      <div class="ml">Confianza de marcas y clientes</div><div class="meter"><div style="width:25%;background:#d9443a"></div></div>
+      <p class="cap">Se reconoce al instante y suena a página de frases recicladas. Te hace intercambiable.</p></div>
+  </div>
+  <p class="cap" style="margin-top:4px">Valoración cualitativa basada en cómo responde el público motero, no en una medición.</p>
+
+  <h2>Cómo usarla según el formato</h2>
+  <table>
+    <tr><th>Formato</th><th>Cómo narrar</th></tr>
+    <tr><td><b>Frases en moto</b></td><td>Tu voz leyendo la frase, tranquila y en tono bajo, como si se la dijeras a un amigo, y la frase también en pantalla. Música de fondo suave.</td></tr>
+    <tr><td><b>Yopal en moto / Rodar barato</b></td><td>Voz en off contando el plan: a dónde fuiste, cuánto gastaste, qué viste.</td></tr>
+    <tr><td><b>IA y edición</b></td><td>Tu voz explicando paso a paso, con tu cara al inicio. Aquí la credibilidad lo es todo.</td></tr>
+    <tr><td><b>Humor</b></td><td>Audio de tendencia o tu voz actuando. Lo que pida el chiste.</td></tr>
+  </table>
+
+  <div class="grid2" style="margin-top:10px">
+    <div class="callout blue" style="margin:0"><b>Graba como un profesional, gratis:</b> graba la voz después de rodar, no en la moto. Hazlo dentro de un clóset, entre la ropa, con el celular a un palmo de la boca. La ropa absorbe el eco.</div>
+    <div class="callout cyan" style="margin:0"><b>Usa la IA para mejorar tu voz, no para reemplazarla:</b> limpiar el ruido, generar subtítulos y proponerte ideas de frases.</div>
+  </div>
+  <div class="callout"><b>Pruébalo la semana 1:</b> publica una frase solo con texto y música (lunes) y otra con tu voz (jueves). El domingo compara cuántos seguidores trajo cada una por cada 1.000 vistas, y quédate con la que gane.</div>
+  <div class="brand">Plan motero 30 días · @soydiegoorthiz</div><div class="num">8</div>
+</section>
+
+<!-- 9. FORMATOS -->
+<section class="page">
+  <div class="kicker">Qué publicar</div>
+  <h1>Tus 5 formatos + tus alianzas</h1>
+  <p class="lead">Cada formato tiene su día fijo. Así quien te sigue sabe qué esperar, y el algoritmo entiende a quién mostrarte.</p>
+
+  <div class="mix">
+    <div style="width:35%; background:var(--frase)">Frases en moto 35 %</div>
+    <div style="width:25%; background:var(--ruta)">Yopal en moto 25 %</div>
+    <div style="width:20%; background:var(--ia)">IA y edición 20 %</div>
+    <div style="width:15%; background:#c99500">Humor 15 %</div>
+    <div style="width:5%; background:var(--ing)">5 %</div>
+  </div>
+  <p class="cap" style="margin-bottom:10px">Reparto de los 26 reels del mes. Las alianzas con empresas van aparte y no cuentan en este reparto.</p>
+
+  <div class="grid2">
+    <div class="serie" style="background:var(--frase)"><div class="pct">Frases en moto</div><h3>Lunes y jueves · tu formato estrella</h3><p>Una frase sincera, grabada rodando por Yopal, con tu voz y el lugar en pantalla. Al final, tu cara 2 segundos.</p><div class="ej">"No necesito ir lejos para sentirme libre. Me basta Yopal y mi moto."</div></div>
+    <div class="serie" style="background:var(--ruta)"><div class="pct">Yopal en moto</div><h3>Martes y sábado · "Rodar barato"</h3><p>Planes y rutas cortas desde Yopal con poco dinero. Tu presupuesto bajo se vuelve contenido que el público guarda.</p><div class="ej">"Rodar barato #1: el mejor plan de Yopal con $20.000 de gasolina"</div></div>
+    <div class="serie" style="background:var(--ia)"><div class="pct">IA y edición</div><h3>Miércoles · el motero que edita con IA</h3><p>Cómo editas tus reels, agentes de IA y antes y después. Atrae a creadores y negocios, que son posibles clientes.</p><div class="ej">"Creé un agente de IA que analiza mis reels. Esto me dijo."</div></div>
+    <div class="serie" style="background:#c99500"><div class="pct">Humor motero</div><h3>Viernes · para etiquetar al parche</h3><p>Situaciones que todo motero reconoce, o el audio de moda versión motera.</p><div class="ej">"Tipos de moteros en Yopal. ¿Cuál es usted?"</div></div>
+  </div>
+  <div class="grid2" style="margin-top:10px">
+    <div class="serie" style="background:var(--ing)"><div class="pct">Ingeniero en dos ruedas</div><h3>Un sábado de cada dos</h3><p>Tu sello único: explicas calles, huecos y puentes de Yopal como ingeniero, en 15 segundos.</p><div class="ej">"Como ingeniero te explico por qué esta calle de Yopal siempre tiene huecos"</div></div>
+    <div class="card" style="border:2px solid var(--orange)"><h3>🤝 Alianzas con empresas</h3><p class="cap" style="margin-bottom:6px">Siguen en tu perfil: son tu ingreso y tu portafolio.</p><ul class="check" style="font-size:9pt"><li>Publícalas como colaboración, <b>además</b> del reel biker del día, nunca en su lugar.</li><li>Mejor martes o sábado, a otra hora que tu reel biker.</li><li>Comparte cada una en historias y guárdala en "Alianzas 🤝".</li></ul></div>
+  </div>
+  <div class="brand">Plan motero 30 días · @soydiegoorthiz</div><div class="num">9</div>
+</section>
+
+<!-- 10. YOPAL SIN VIAJAR -->
+<section class="page">
+  <div class="kicker">Sin gastar en viajes</div>
+  <h1>Yopal tiene contenido para todo el mes</h1>
+  <p class="lead">No necesitas viajar lejos para crecer. Lo que conecta es la emoción y la identidad, no la distancia. Y que ruedes barato es justo lo que vive la mayoría de tu público.</p>
+
+  <div class="grid3">
+    <div class="card icrow"><div class="ic">🌅</div><div><h3>Atardecer llanero</h3><p class="cap">El cielo de los Llanos al final de la tarde es tu mejor fondo para las frases. Gratis y todos los días.</p></div></div>
+    <div class="card icrow"><div class="ic">🌧️</div><div><h3>Aguacero en Yopal</h3><p class="cap">La lluvia te dio tu reel más visto. Cuando llueva, sal a grabar (con seguridad): es tu "parte 2".</p></div></div>
+    <div class="card icrow"><div class="ic">🌃</div><div><h3>Yopal de noche</h3><p class="cap">Luces, calles vacías, el tablero encendido. Muy bueno para frases tristes o de amor.</p></div></div>
+    <div class="card icrow"><div class="ic">🌉</div><div><h3>El río Cravo Sur</h3><p class="cap">Puentes, orillas y paisaje cerca de la ciudad. Tu sello de "orgullo llanero".</p></div></div>
+    <div class="card icrow"><div class="ic">⛽</div><div><h3>La gasolinera y el taller</h3><p class="cap">"Lo que gasto al mes", el mantenimiento, las charlas con el mecánico. Contenido "me sirve".</p></div></div>
+    <div class="card icrow"><div class="ic">🛣️</div><div><h3>Rutas de menos de 1 hora</h3><p class="cap">Hacia los pueblos y veredas cercanos a Yopal. Una al mes basta para la serie "Rodar barato".</p></div></div>
+  </div>
+
+  <h2>Tu rutina de grabación: 2 salidas por semana</h2>
+  <table>
+    <tr><th>Salida</th><th>Cuándo</th><th>Qué grabas</th><th>Te da</th></tr>
+    <tr><td><b>Salida 1</b></td><td>Domingo por la tarde</td><td>POV del atardecer, pasadas con trípode, casco fuera en un mirador, la voz de las frases</td><td>2 frases + 1 Yopal en moto</td></tr>
+    <tr><td><b>Salida 2</b></td><td>Miércoles por la noche</td><td>Yopal de noche, gasolinera, detalles de la moto, sketch de humor</td><td>1 frase + 1 humor + 1 Yopal en moto</td></tr>
+    <tr><td><b>Escritorio</b></td><td>Martes</td><td>Grabar la pantalla editando, tu cara explicando</td><td>1 reel de IA y edición</td></tr>
+  </table>
+  <div class="callout blue"><b>Truco de ahorro:</b> de cada salida saca al menos 3 reels distintos. Graba 3 frases distintas en el mismo lugar cambiando el ángulo, y guarda tomas sobrantes para los días de lluvia o sin salida.</div>
+  <div class="brand">Plan motero 30 días · @soydiegoorthiz</div><div class="num">10</div>
+</section>
+
+<!-- 11. IA -->
+<section class="page">
+  <div class="kicker">Tu segundo público</div>
+  <h1>IA, agentes y edición: cómo mezclarlo sin confundir</h1>
+  <p class="lead">El contenido de IA te trae otro público (creadores, emprendedores, negocios de Yopal) y muestra lo que sabes hacer. La clave: que siempre se note que eres el <b>motero que edita con IA</b>.</p>
+
+  <div class="grid3">
+    <div class="card"><div class="stat" style="color:var(--ia)">1</div><div class="cap">reel de IA a la semana, siempre el miércoles</div></div>
+    <div class="card"><div class="stat" style="color:var(--ia)">80 %</div><div class="cap">de esos reels con tu moto o tus videos de moto de ejemplo</div></div>
+    <div class="card dark"><div class="stat accent">+6</div><div class="cap">seguidores con solo 2.311 vistas en tu reel hecho con IA: ya te funciona</div></div>
+  </div>
+
+  <h2>8 ideas de IA y edición para ti</h2>
+  <table>
+    <tr><th style="width:8mm">#</th><th>Idea</th><th>Gancho en pantalla</th></tr>
+    <tr><td>1</td><td>El agente que analiza tus reels (este mismo plan)</td><td>"Creé un agente de IA que analiza mis reels. Esto me dijo."</td></tr>
+    <tr><td>2</td><td>Antes y después de editar un reel de moto</td><td>"Así se ve mi video antes y después de editarlo con IA"</td></tr>
+    <tr><td>3</td><td>Edita un reel completo contra el reloj</td><td>"Edito un reel de moto en 10 minutos con IA"</td></tr>
+    <tr><td>4</td><td>La IA contra tus frases</td><td>"La IA escribió una frase de moteros y yo otra. ¿Cuál es mejor?"</td></tr>
+    <tr><td>5</td><td>Tendencia de IA con tu moto</td><td>"Si ese niño me viera hoy…" (otra versión de tu reel con IA)</td></tr>
+    <tr><td>6</td><td>Tu flujo completo</td><td>"Grabo en la moto, edito con IA y publico. Todo mi proceso"</td></tr>
+    <tr><td>7</td><td>Un video para un negocio de Yopal</td><td>"Le hice este video a un negocio de Yopal con IA. Mira el resultado"</td></tr>
+    <tr><td>8</td><td>Herramientas que usas</td><td>"3 herramientas de IA que uso para editar mis videos de moto"</td></tr>
+  </table>
+
+  <div class="callout cyan"><b>Por qué esto también es negocio:</b> cada reel de IA y edición es una muestra de tu trabajo. Las empresas que lo vean entenderán qué les puedes ofrecer, y tu destacada "Alianzas 🤝" les muestra que ya trabajas con marcas. Termina estos reels con: <b>"¿Quieres un video así para tu negocio? Escríbeme."</b></div>
+  <div class="brand">Plan motero 30 días · @soydiegoorthiz</div><div class="num">11</div>
+</section>
+
+<!-- 12. TOMAS + PLANTILLA -->
+<section class="page">
+  <div class="kicker">Cómo grabar</div>
+  <h1>Las 6 tomas que hacen viral un video de motos</h1>
+  <p class="lead">Graba estas tomas en cada salida por Yopal. Con ellas armas varios reels distintos de un mismo lugar.</p>
+
+  <div class="grid3">
+    <div class="shot"><div class="sn">TOMA 1</div><h3>POV desde el casco</h3><p>Celular o cámara en la mentonera o el pecho: manubrio, tablero y vía.</p><div class="why">Tu toma ganadora: el espectador va contigo.</div></div>
+    <div class="shot" style="border-top-color:var(--orange)"><div class="sn">TOMA 2</div><h3>La pasada</h3><p>Celular fijo en un trípode al borde de una calle o curva sin tráfico, y tú pasando.</p><div class="why">Da escala al paisaje. Ideal para el segundo 0.</div></div>
+    <div class="shot" style="border-top-color:var(--frase)"><div class="sn">TOMA 3</div><h3>Atardecer de frente</h3><p>Rodando hacia el sol que se oculta, o la moto parada en silueta.</p><div class="why">El mejor fondo para tus frases.</div></div>
+    <div class="shot" style="border-top-color:var(--ing)"><div class="sn">TOMA 4</div><h3>Detalles</h3><p>Gotas en el visor, guantes, el tablero de noche, la gasolina entrando al tanque.</p><div class="why">Hacen sentir el momento.</div></div>
+    <div class="shot" style="border-top-color:var(--moto)"><div class="sn">TOMA 5</div><h3>Casco fuera</h3><p>Te quitas el casco y miras a cámara 2–3 segundos.</p><div class="why">Tu cara convierte vistas en seguidores. Que no falte.</div></div>
+    <div class="shot" style="border-top-color:var(--ia)"><div class="sn">TOMA 6</div><h3>Sonido real</h3><p>El motor arrancando y la lluvia en el casco, para mezclar con tu voz.</p><div class="why">Los moteros suben el volumen para escuchar la moto.</div></div>
+  </div>
+
+  <h2>Plantilla para cada reel</h2>
+  <div class="timeline">
+    <div class="seg" style="background:var(--orange)"><div class="t">0–2 s</div><h3>Gancho</h3><p>La toma más fuerte + la primera línea de la frase en grande (máx. 8 palabras).</p></div>
+    <div class="seg" style="background:var(--ruta)"><div class="t">2–8 s</div><h3>Tu voz</h3><p>Dices la frase completa sobre el POV, con el lugar en pantalla.</p></div>
+    <div class="seg" style="background:var(--frase)"><div class="t">8–15 s</div><h3>El giro</h3><p>El remate de la frase con el paisaje o el atardecer.</p></div>
+    <div class="seg" style="background:var(--navy)"><div class="t">ÚLTIMOS 3 s</div><h3>Casco fuera</h3><p>Tu cara: "Mañana otra. Sígueme."</p></div>
+  </div>
+  <p class="cap">8 a 20 segundos · texto en el centro, lejos de los bordes · ubicación "Yopal, Casanare" siempre · 1 línea + 1 pregunta + 3–5 hashtags: #motosColombia #bikerscolombia #yopal #casanare #frasesmoteras</p>
+  <div class="brand">Plan motero 30 días · @soydiegoorthiz</div><div class="num">12</div>
+</section>
+
+<!-- 13. CALENDARIO 1 -->
+<section class="page">
+  <div class="kicker">Calendario · semanas 1 y 2</div>
+  <h1>Qué publicar cada día</h1>
+  <div class="legend">
+    <span><i style="background:var(--frase)"></i>Frases en moto</span><span><i style="background:var(--ruta)"></i>Yopal en moto</span><span><i style="background:var(--ia)"></i>IA y edición</span><span><i style="background:var(--humor)"></i>Humor</span><span><i style="background:var(--ing)"></i>Ingeniero</span><span><i style="background:var(--moto)"></i>Mi moto</span><span><i style="background:var(--hist)"></i>Historias y grabar</span><span>🎙️ = con tu voz</span>
+  </div>
+
+  <div class="week">
+    <div class="wh"><b>Semana 1 · 9–15 nov · probar tu voz</b><span>Meta: 6.200 seguidores (mínimo 5.700)</span></div>
+    <div class="days">
+      <div class="day frase"><div class="d">Lun 9</div><span class="tag">Frase</span><div>"Si me ves solo en la carretera, no estoy triste. Estoy en paz." <b>Solo texto (prueba A)</b></div></div>
+      <div class="day ruta"><div class="d">Mar 10</div><span class="tag">Rodar barato #1</span><span class="vo">🎙️</span><div>"El mejor plan de Yopal con $20.000 de gasolina"</div></div>
+      <div class="day ia"><div class="d">Mié 11</div><span class="tag">IA</span><span class="vo">🎙️</span><div>"Creé un agente de IA que analiza mis reels. Esto me dijo."</div></div>
+      <div class="day frase"><div class="d">Jue 12</div><span class="tag">Frase</span><span class="vo">🎙️</span><div>"Tengo frío y miedo… pero nunca me bajo de la moto." <b>Con tu voz (prueba B)</b></div></div>
+      <div class="day humor"><div class="d">Vie 13</div><span class="tag">Humor</span><div>"Tipos de moteros en Yopal. ¿Cuál es usted? Etiquete al suyo"</div></div>
+      <div class="day ingc"><div class="d">Sáb 14</div><span class="tag">Ingeniero</span><span class="vo">🎙️</span><div>"Como ingeniero te explico por qué esta calle de Yopal siempre tiene huecos"</div></div>
+      <div class="day hist big"><div class="d">Dom 15</div><span class="tag">Grabar</span><div>Salida al atardecer: 3 frases + POV. Compara la prueba A con la B</div></div>
+    </div>
+  </div>
+
+  <div class="week">
+    <div class="wh"><b>Semana 2 · 16–22 nov · frases con tu voz</b><span>Meta: 7.200 seguidores (mínimo 6.000)</span></div>
+    <div class="days">
+      <div class="day frase"><div class="d">Lun 16</div><span class="fest">FESTIVO</span><span class="tag">Frase</span><span class="vo">🎙️</span><div>"Hay días que solo se arreglan rodando" con atardecer llanero</div></div>
+      <div class="day ruta"><div class="d">Mar 17</div><span class="tag">Rodar barato #2</span><span class="vo">🎙️</span><div>"Yopal de noche en moto: el plan gratis que nadie hace"</div></div>
+      <div class="day ia"><div class="d">Mié 18</div><span class="tag">IA</span><span class="vo">🎙️</span><div>"Así se ve mi video antes y después de editarlo con IA"</div></div>
+      <div class="day frase"><div class="d">Jue 19</div><span class="tag">Frase</span><span class="vo">🎙️</span><div>"El parche que rueda contigo bajo la lluvia, ese es el de verdad"</div></div>
+      <div class="day humor"><div class="d">Vie 20</div><span class="tag">Humor</span><div>"POV: le dijiste a tu mamá que ibas despacio"</div></div>
+      <div class="day moto"><div class="d">Sáb 21</div><span class="tag">Mi moto</span><span class="vo">🎙️</span><div>"Lo que gasto al mes por tener moto en Yopal (números reales)"</div></div>
+      <div class="day hist big"><div class="d">Dom 22</div><span class="tag">Grabar</span><div>Salida: río Cravo Sur + pasadas. Historias con encuesta "¿Qué frase sigue?"</div></div>
+    </div>
+  </div>
+  <div class="callout blue" style="margin-top:4px"><b>Alianzas:</b> cuando tengas video de una empresa, publícalo el martes o el sábado a otra hora, además del reel del día.</div>
+  <div class="brand">Plan motero 30 días · @soydiegoorthiz</div><div class="num">13</div>
+</section>
+
+<!-- 14. CALENDARIO 2 -->
+<section class="page">
+  <div class="kicker">Calendario · semanas 3, 4 y cierre</div>
+  <h1>Qué publicar cada día</h1>
+  <div class="legend">
+    <span><i style="background:var(--frase)"></i>Frases en moto</span><span><i style="background:var(--ruta)"></i>Yopal en moto</span><span><i style="background:var(--ia)"></i>IA y edición</span><span><i style="background:var(--humor)"></i>Humor</span><span><i style="background:var(--ing)"></i>Ingeniero</span><span><i style="background:var(--moto)"></i>Mi moto</span><span><i style="background:var(--hist)"></i>Historias y grabar</span><span>🎙️ = con tu voz</span>
+  </div>
+
+  <div class="week">
+    <div class="wh"><b>Semana 3 · 23–29 nov · el parche</b><span>Meta: 8.500 seguidores (mínimo 6.400)</span></div>
+    <div class="days">
+      <div class="day frase"><div class="d">Lun 23</div><span class="tag">Frase</span><span class="vo">🎙️</span><div>"No necesito ir lejos para sentirme libre. Me basta Yopal y mi moto."</div></div>
+      <div class="day ruta"><div class="d">Mar 24</div><span class="tag">Colaboración</span><div>"Rodé por Yopal con @otro_motero" (reel en los dos perfiles)</div></div>
+      <div class="day ia"><div class="d">Mié 25</div><span class="tag">IA</span><span class="vo">🎙️</span><div>"La IA escribió una frase de moteros y yo otra. ¿Cuál es mejor?"</div></div>
+      <div class="day frase"><div class="d">Jue 26</div><span class="tag">Frase</span><span class="vo">🎙️</span><div>"Mi moto no me pregunta cómo estoy, pero siempre me arregla el día"</div></div>
+      <div class="day humor"><div class="d">Vie 27</div><span class="tag">Humor</span><div>El audio de moda de la semana, versión motera</div></div>
+      <div class="day ruta"><div class="d">Sáb 28</div><span class="tag">Rodar barato #3</span><span class="vo">🎙️</span><div>Ruta corta a un pueblo cerca de Yopal: "Ida y vuelta por menos de $___"</div></div>
+      <div class="day hist big"><div class="d">Dom 29</div><span class="tag">Grabar</span><div>Rodada con un motoclub de Yopal. Graba al grupo</div></div>
+    </div>
+  </div>
+
+  <div class="week">
+    <div class="wh"><b>Semana 4 · 30 nov – 6 dic · diciembre</b><span>Meta: 9.300 seguidores (mínimo 6.800)</span></div>
+    <div class="days">
+      <div class="day frase"><div class="d">Lun 30</div><span class="tag">Frase</span><span class="vo">🎙️</span><div>"Este año la moto me enseñó más que cualquier persona"</div></div>
+      <div class="day ruta"><div class="d">Mar 1</div><span class="tag">Yopal en moto</span><span class="vo">🎙️</span><div>Video de la rodada con el motoclub: "Así rueda Yopal"</div></div>
+      <div class="day ia"><div class="d">Mié 2</div><span class="tag">IA</span><span class="vo">🎙️</span><div>"Grabo en la moto, edito con IA y publico. Todo mi proceso"</div></div>
+      <div class="day frase"><div class="d">Jue 3</div><span class="tag">Frase</span><span class="vo">🎙️</span><div>"A los que se fueron de la rodada este año: la vía los extraña"</div></div>
+      <div class="day humor"><div class="d">Vie 4</div><span class="tag">Humor</span><div>"Diciembre en moto: lo que nadie te advierte"</div></div>
+      <div class="day ruta"><div class="d">Sáb 5</div><span class="tag">Navidad en moto</span><span class="vo">🎙️</span><div>Alumbrados de Yopal en moto o rodada navideña si hay una en la ciudad</div></div>
+      <div class="day hist big"><div class="d">Dom 6</div><span class="tag">Grabar</span><div>Grabar velitas el 7. Balance del mes en historias</div></div>
+    </div>
+  </div>
+
+  <div class="week">
+    <div class="wh"><b>Cierre · 7–8 dic</b><span>Meta final: 10.000 seguidores (mínimo 7.000)</span></div>
+    <div class="days">
+      <div class="day frase"><div class="d">Lun 7</div><span class="tag">Velitas</span><span class="vo">🎙️</span><div>"Así se ve la noche de velitas desde la moto" + frase</div></div>
+      <div class="day ia"><div class="d">Mar 8</div><span class="fest">FESTIVO</span><span class="tag">IA</span><span class="vo">🎙️</span><div>"Mi agente de IA revisó mi mes. Esto cambió" (resultados reales)</div></div>
+      <div class="day empty"></div><div class="day empty"></div><div class="day empty"></div><div class="day empty"></div><div class="day empty"></div>
+    </div>
+  </div>
+  <div class="brand">Plan motero 30 días · @soydiegoorthiz</div><div class="num">14</div>
+</section>
+
+<!-- 15. COMUNIDAD -->
+<section class="page">
+  <div class="kicker">El parche</div>
+  <h1>Crece con la comunidad motera de Yopal</h1>
+  <p class="lead">En el mundo biker se crece rodando con otros. Esta rutina de 45 minutos al día lleva moteros nuevos a tu perfil sin gastar un peso.</p>
+
+  <div class="clock">
+    <div class="tm">15 min antes</div><div class="tx"><b>Comenta en 10 cuentas moteras grandes de Colombia</b> con algo de ruta, una frase o humor. Nunca "buen video". Sus seguidores también son moteros.</div>
+    <div class="tm">Publicar</div><div class="tx"><b>A la hora en que tu público está conectado.</b> Míralo en Estadísticas → Seguidores → Horas de más actividad.</div>
+    <div class="tm">1.ª hora</div><div class="tx"><b>Responde todos los comentarios</b> con una pregunta de vuelta. Los comentarios tempranos empujan el reel.</div>
+    <div class="tm">Durante el día</div><div class="tx"><b>3 historias o más:</b> en la moto, editando o con una empresa. Los moteros siguen a quien rueda de verdad.</div>
+    <div class="tm">Cada reel</div><div class="tx"><b>Compártelo en grupos de moteros</b> de Casanare (Facebook y WhatsApp) y en tu Facebook, que ya te trae miles de vistas.</div>
+  </div>
+
+  <h2>Tus 4 aliados en Yopal</h2>
+  <div class="grid2">
+    <div class="card icrow"><div class="ic">🏍️</div><div><h3>Motoclubes de Yopal</h3><p class="cap">Ofrece grabar y editar con IA su próxima rodada y publicarla en colaboración. Ellos ganan un video y tú, su público.</p></div></div>
+    <div class="card icrow"><div class="ic">🤝</div><div><h3>Moteros de tu tamaño</h3><p class="cap">Creadores de Casanare con 3.000–30.000 seguidores. Una rodada juntos al mes, publicada en colaboración.</p></div></div>
+    <div class="card icrow"><div class="ic">🔧</div><div><h3>Talleres y almacenes</h3><p class="cap">Un taller o almacén de repuestos de Yopal: es tu cliente ideal porque une moto y negocio. Primero un video gratis a cambio de que lo compartan, después un acuerdo pagado.</p></div></div>
+    <div class="card icrow"><div class="ic">🏢</div><div><h3>Tus empresas aliadas</h3><p class="cap">Pídeles que compartan cada colaboración en sus historias y que te etiqueten. Su público también es de Yopal.</p></div></div>
+  </div>
+  <div class="brand">Plan motero 30 días · @soydiegoorthiz</div><div class="num">15</div>
+</section>
+
+<!-- 16. SEGURIDAD -->
+<section class="page">
+  <div class="kicker">Motero responsable</div>
+  <h1>Reglas del creador biker</h1>
+  <p class="lead">Tu reputación en el mundo motero vale más que cualquier video. Y las marcas solo patrocinan a creadores que ruedan seguro.</p>
+
+  <div class="grid2">
+    <div>
+      <h3 style="margin-bottom:8px">Siempre</h3>
+      <div class="yes"><div class="x">✓</div><div><b>Celular en soporte.</b> Nunca en la mano mientras ruedas. La voz se graba después.</div></div>
+      <div class="yes"><div class="x">✓</div><div><b>Equipo completo a cámara:</b> casco certificado, guantes y chaqueta. Eres un ejemplo.</div></div>
+      <div class="yes"><div class="x">✓</div><div><b>Con lluvia, despacio y con impermeable.</b> El video puede esperar.</div></div>
+      <div class="yes"><div class="x">✓</div><div><b>Las tomas de pasada</b>, en calles con visibilidad y sin tráfico.</div></div>
+      <div class="yes"><div class="x">✓</div><div><b>Publica todos los días</b>, aunque sea un reel sencillo. La constancia pesa más que un video perfecto.</div></div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:8px">Nunca</h3>
+      <div class="no"><div class="x">✕</div><div><b>Velocidad, piques o caballitos</b> en vía pública. Alejan a las marcas y a los moteros serios.</div></div>
+      <div class="no"><div class="x">✕</div><div><b>Comprar seguidores o bots.</b> Bajan tu alcance y pueden limitar tu cuenta.</div></div>
+      <div class="no"><div class="x">✕</div><div><b>Seguir y dejar de seguir en masa</b>, ni poner 30 hashtags.</div></div>
+      <div class="no"><div class="x">✕</div><div><b>Frases copiadas de otras páginas.</b> Escríbelas tú o adáptalas a tu vida. Tu voz las hace tuyas.</div></div>
+      <div class="no"><div class="x">✕</div><div><b>Que una alianza reemplace el reel biker del día.</b> Siempre van los dos.</div></div>
+    </div>
+  </div>
+
+  <div class="card dark" style="margin-top:16px; padding:16px 18px">
+    <h3>¿Por qué importa para crecer?</h3>
+    <p class="cap" style="margin:0">Las marcas de cascos, ropa, llantas y aceites buscan creadores moteros con comunidad real y conducta segura. Si llegas a 10.000 rodando así, ya eres alguien a quien patrocinar, y tu negocio de videos con IA se vende solo.</p>
+  </div>
+  <div class="brand">Plan motero 30 días · @soydiegoorthiz</div><div class="num">16</div>
+</section>
+
+<!-- 17. MEDIR + CIERRE -->
+<section class="page">
+  <div class="kicker">Cada domingo</div>
+  <h1>Cómo saber si vas bien</h1>
+  <p class="lead">Revisa estos 6 números cada domingo en las estadísticas de tus reels (botón "Ver insights").</p>
+
+  <table>
+    <tr><th>Indicador</th><th>Hoy</th><th>Meta</th><th>Si no llegas…</th></tr>
+    <tr><td><b>Seguidores por cada 1.000 vistas</b></td><td>0,3</td><td><b class="accent">3 a 5</b></td><td>Tu voz + cara al final + "Sígueme"</td></tr>
+    <tr><td><b>% de vistas de no seguidores</b></td><td>~50 %</td><td><b class="accent">80 % o más</b></td><td>Primera línea de la frase más fuerte</td></tr>
+    <tr><td><b>Compartidos por reel</b></td><td>1–2</td><td><b class="accent">20 o más</b></td><td>Frases que alguien quiera mandarle a otro</td></tr>
+    <tr><td><b>Guardados por reel</b></td><td>1–2</td><td><b class="accent">15 o más</b></td><td>Más "Rodar barato" con precios en pantalla</td></tr>
+    <tr><td><b>Visitas al perfil por reel</b></td><td>0–1</td><td><b class="accent">20 o más</b></td><td>Menciona la serie y di tu nombre en la voz</td></tr>
+    <tr><td><b>Reels por semana</b></td><td>2–3</td><td><b class="accent">6</b></td><td>Saca 3 reels de cada salida a grabar</td></tr>
+  </table>
+
+  <h2>Metas de seguidores por semana</h2>
+  <div class="grid4">
+    <div class="card"><div class="cap">Dom 15 nov</div><div class="stat">6.200</div><div class="cap">mínimo 5.700</div></div>
+    <div class="card"><div class="cap">Dom 22 nov</div><div class="stat">7.200</div><div class="cap">mínimo 6.000</div></div>
+    <div class="card"><div class="cap">Dom 29 nov</div><div class="stat">8.500</div><div class="cap">mínimo 6.400</div></div>
+    <div class="card dark"><div class="cap">Mar 8 dic</div><div class="stat accent">10.000</div><div class="cap">mínimo 7.000</div></div>
+  </div>
+  <div class="callout" style="margin-top:12px"><b>Regla de oro:</b> si una frase pasa de 20.000 vistas, publica otra parecida (mismo tema, mismo tipo de toma) en las siguientes 48 horas. Un reel viral es tu mejor oportunidad para que te sigan, y el segundo es lo que convierte esas vistas en seguidores.</div>
+
+  <div class="card dark" style="margin-top:12px; padding:16px 18px">
+    <div class="kicker" style="color:#ffb38a">Lo más importante</div>
+    <h3 style="font-size:14pt">Ya tienes lo difícil: tus frases llegan al corazón del motero.</h3>
+    <p class="cap" style="margin:0">Ahora ponles tu voz y tu cara, publica todos los días desde Yopal y deja que la IA te ayude a editar más rápido. Rueda seguro y revisa los números cada domingo.</p>
+  </div>
+  <div class="brand">Plan motero 30 días · @soydiegoorthiz</div><div class="num">17</div>
+</section>
+
+</body>
+</html>

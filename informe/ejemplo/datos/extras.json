@@ -1,0 +1,25 @@
+{
+ "sin_perfil": [
+  "b003"
+ ],
+ "por_confirmar": {
+  "b007": "cuenta_por_confirmar_demo"
+ },
+ "ig_extra": {},
+ "extras": [
+  [
+   "p01",
+   "Comidas rápidas",
+   "Comidas Rápidas Demo",
+   "comidas_demo_ejemplo",
+   40,
+   150,
+   "8/12",
+   "2026-10-01"
+  ]
+ ],
+ "msg_custom": {
+  "p01": "¡Hola, equipo de Comidas Rápidas Demo! Este es un mensaje personalizado de ejemplo."
+ },
+ "cadenas": "cadena_ejemplo|franquicia_demo"
+}

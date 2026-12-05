@@ -1,0 +1,30 @@
+b001|Restaurantes|Restaurante Sabor Prueba|4,8|333|Restaurante|
+b002|Restaurantes|Restaurante Fogón Demo|4,8|35|Restaurante|300 555 0155
+b003|Restaurantes|Restaurante Parrilla Ejemplo|3,9|113|Restaurante|300 555 0150
+b004|Restaurantes|Restaurante Sazón Prueba|4,2|52|Restaurante|300 555 0187
+b005|Restaurantes|Restaurante Mesa Ejemplo|4,2|254|Restaurante|300 555 0179
+b006|Repuestos y motos|Taller de motos MotoRuta Prueba|4,2|41|Taller de motos|300 555 0123
+b007|Repuestos y motos|Taller de motos Pistón Ejemplo|4,2|387|Taller de motos|300 555 0153
+b008|Repuestos y motos|Taller de motos Cadena Prueba|5,0|254|Taller de motos|300 555 0144
+b009|Repuestos y motos|Taller de motos Rueda Ejemplo|4,5|331|Taller de motos|300 555 0189
+b010|Repuestos y motos|Taller de motos Turbo Ficticio|3,9|252|Taller de motos|300 555 0178
+b011|Belleza y barbería|Barbería Navaja Ficticio|4,8|281|Barbería|300 555 0157
+b012|Belleza y barbería|Barbería Estilo Ficticio|4,8|118|Barbería|
+b013|Belleza y barbería|Barbería Corte Demo|4,2|214|Barbería|300 555 0100
+b014|Belleza y barbería|Barbería Tijera Ejemplo|5,0|200|Barbería|300 555 0199
+b015|Belleza y barbería|Barbería Brillo Ejemplo|4,8|83|Barbería|
+b016|Cafés y panaderías|Cafetería Grano Ejemplo|5,0|13|Cafetería|
+b017|Cafés y panaderías|Cafetería Aroma Prueba|4,8|238|Cafetería|300 555 0114
+b018|Cafés y panaderías|Cafetería Horno Prueba|4,2|264|Cafetería|300 555 0188
+b019|Cafés y panaderías|Cafetería Taza Prueba|3,9|356|Cafetería|
+b020|Cafés y panaderías|Cafetería Miga Prueba|4,5|395|Cafetería|
+b021|Gimnasios|Gimnasio Fuerza Demo|4,2|102|Gimnasio|
+b022|Gimnasios|Gimnasio Pulso Demo|4,8|370|Gimnasio|300 555 0144
+b023|Gimnasios|Gimnasio Titán Prueba|4,2|240|Gimnasio|300 555 0113
+b024|Gimnasios|Gimnasio Energía Prueba|3,9|338|Gimnasio|
+b025|Gimnasios|Gimnasio Meta Prueba|4,8|237|Gimnasio|300 555 0192
+b026|Hoteles y turismo|Hotel Llano Ficticio|4,2|313|Hotel|
+b027|Hoteles y turismo|Hotel Atardecer Ficticio|4,2|280|Hotel|300 555 0144
+b028|Hoteles y turismo|Hotel Garza Demo|4,2|14|Hotel|300 555 0124
+b029|Hoteles y turismo|Hotel Palma Ficticio|3,9|378|Hotel|
+b030|Hoteles y turismo|Hotel Brisa Demo|5,0|9|Hotel|300 555 0167

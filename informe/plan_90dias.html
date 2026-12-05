@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Estadísticas 90 días y plan motero</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root { --navy:#0f1b2d; --ink:#1d2433; --muted:#5d6779; --line:#e3e7ee; --bg:#f6f7fa; --orange:#ff6b1a;
+    --frase:#8b5cf6; --amor:#e0457b; --ruta:#2f7cf6; --real:#ff6b1a; --humor:#c99500; --ok:#16a36a; --red:#d9443a; }
+  * { box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  body { margin:0; font-family:"Segoe UI",Arial,sans-serif; font-size:10.3pt; line-height:1.42; color:var(--ink); }
+  .page { width:210mm; height:297mm; padding:15mm 14mm 13mm; position:relative; overflow:hidden; page-break-after:always; }
+  .page:last-child { page-break-after:auto; }
+  .num { position:absolute; bottom:7mm; right:14mm; font-size:8.5pt; color:var(--muted); }
+  .kicker { font-size:8.8pt; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--orange); }
+  h1 { font-size:23pt; line-height:1.1; margin:3px 0 6px; color:var(--navy); }
+  h2 { font-size:13.5pt; margin:14px 0 7px; color:var(--navy); }
+  h3 { font-size:11pt; margin:0 0 3px; color:var(--navy); }
+  p { margin:0 0 7px; } b { color:var(--navy); }
+  .lead { color:var(--muted); font-size:11pt; margin-bottom:10px; }
+  .g2 { display:grid; grid-template-columns:1fr 1fr; gap:9px; } .g3 { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; }
+  .card { background:var(--bg); border-radius:12px; padding:10px 12px; }
+  .card.dark { background:var(--navy); color:#fff; } .card.dark b, .card.dark h3 { color:#fff; }
+  .cap { font-size:8.8pt; color:var(--muted); } .card.dark .cap { color:#b7c3d6; }
+  .big { font-size:21pt; font-weight:800; color:var(--navy); line-height:1.05; } .card.dark .big { color:#ffb38a; }
+  .steps { counter-reset:s; list-style:none; margin:0; padding:0; }
+  .steps li { counter-increment:s; display:flex; gap:10px; padding:7px 0; border-bottom:1px solid var(--line); }
+  .steps li::before { content:counter(s); flex:0 0 24px; height:24px; border-radius:50%; background:var(--orange); color:#fff; font-weight:800; display:grid; place-items:center; font-size:10pt; }
+  table { width:100%; border-collapse:collapse; font-size:8.9pt; }
+  th { background:var(--navy); color:#fff; text-align:left; padding:6px 7px; font-weight:600; }
+  td { padding:5px 7px; border-bottom:1px solid var(--line); vertical-align:top; }
+  tr:nth-child(even) td { background:#fafbfc; }
+  tr.win td { background:#fdeef3; }
+  tr.sun td { background:#eef1f5; color:var(--muted); font-style:italic; }
+  .tag { display:inline-block; padding:1px 7px; border-radius:99px; color:#fff; font-size:7.6pt; font-weight:700; white-space:nowrap; }
+  .t-amor { background:var(--amor); } .t-frase { background:var(--frase); } .t-ruta { background:var(--ruta); } .t-humor { background:var(--humor); } .t-gr { background:#8a93a3; }
+  .v { font-weight:700; white-space:nowrap; } .v.voz { color:var(--ok); } .v.txt { color:var(--amor); } .v.aud { color:var(--humor); }
+  .callout { border-left:5px solid var(--orange); background:#fff0e6; border-radius:0 10px 10px 0; padding:8px 12px; margin:9px 0; }
+  .callout.g { border-color:var(--ok); background:#e7f7ef; } .callout.p { border-color:var(--amor); background:#fdeef3; }
+  .hb { display:grid; grid-template-columns:52mm 1fr 16mm; gap:8px; align-items:center; margin:6px 0; font-size:9pt; }
+  .hb .tr { height:16px; background:var(--bg); border-radius:5px; overflow:hidden; }
+  .hb .fi { height:100%; border-radius:5px; background:var(--amor); }
+  .hb .val { font-weight:800; color:var(--navy); text-align:right; }
+  .hb small { display:block; color:var(--muted); font-size:8pt; }
+</style>
+</head>
+<body>
+
+<!-- 1. RESUMEN -->
+<section class="page">
+  <div class="kicker">Estadísticas · últimos 90 días (10 ago – 7 nov 2026)</div>
+  <h1>Tu cuenta en 90 días</h1>
+  <p class="lead">Datos del panel profesional de Instagram y de las estadísticas de cada uno de tus 30 reels del periodo.</p>
+
+  <div class="g3">
+    <div class="card"><div class="big">394.986</div><div class="cap">visualizaciones (95 % en reels)</div></div>
+    <div class="card"><div class="big">236.347</div><div class="cap">personas distintas te vieron</div></div>
+    <div class="card"><div class="big">90,7 %</div><div class="cap">de las vistas fueron de gente que no te sigue</div></div>
+    <div class="card"><div class="big">36.520</div><div class="cap">interacciones (likes, comentarios, guardados y compartidos)</div></div>
+    <div class="card"><div class="big">2.189</div><div class="cap">visitas a tu perfil</div></div>
+    <div class="card dark"><div class="big">5.482</div><div class="cap">seguidores hoy</div></div>
+  </div>
+
+  <h2>Lo que dicen tus números</h2>
+  <ol class="steps">
+    <li><div><b>Un solo reel trajo casi todos tus seguidores.</b> "Matrículas abiertas" (23 ago) trajo <b>162</b> de los 197 seguidores que ganaste con reels en estos 90 días. Los otros 29 reels juntos trajeron 35.</div></li>
+    <li><div><b>Tu mejor tema es el amor con actitud, no la frase triste.</b> Tus 2 reels más fuertes hablan de amor y fidelidad en tono pícaro o seguro, y convierten <b>7 veces más</b> que las frases tristes.</div></li>
+    <li><div><b>Dejaste de publicar.</b> 13 reels en agosto, 13 en septiembre, 4 en octubre y ninguno propio desde el 21 de octubre. Tus vistas bajaron de 123.000 en agosto a 5.700 en octubre.</div></li>
+    <li><div><b>Tu público se conecta de día.</b> Más activo de 9 a. m. a 6 p. m., con el pico a las 3 p. m. Por la noche baja a la mitad.</div></li>
+  </ol>
+  <div class="callout"><b>En una frase:</b> ya sabes hacer reels de 100.000 vistas que traen cientos de seguidores. Te falta hacerlos <b>con constancia y sobre el tema que funciona</b>.</div>
+  <div class="num">1</div>
+</section>
+
+<!-- 2. QUÉ TRAJO SEGUIDORES -->
+<section class="page">
+  <div class="kicker">Qué te trae seguidores</div>
+  <h1>El amor con actitud convierte 7 veces más</h1>
+  <p class="lead">Seguidores ganados por cada reel. El reel del 28 de julio queda justo antes de los 90 días, pero muestra el mismo patrón.</p>
+
+  <div class="hb"><div>Naaa, yo les hice experimentar un amor bonito<small>28 jul · amor con actitud</small></div><div class="tr"><div class="fi" style="width:100%"></div></div><div class="val">+371</div></div>
+  <div class="hb"><div>Matrículas abiertas: ¿fidelidad o peligro?<small>23 ago · humor de pareja con un amigo</small></div><div class="tr"><div class="fi" style="width:43.7%"></div></div><div class="val">+162</div></div>
+  <div class="hb"><div>Tengo frío y miedo<small>27 sep · frase triste</small></div><div class="tr"><div class="fi" style="width:2.7%;background:var(--frase)"></div></div><div class="val">+10</div></div>
+  <div class="hb"><div>Si ese niño me viera hoy<small>21 oct · IA, con anuncio pagado</small></div><div class="tr"><div class="fi" style="width:1.6%;background:#8a93a3"></div></div><div class="val">+6</div></div>
+  <div class="hb"><div>Si tan solo me vieran enamorado<small>8 sep · frase triste</small></div><div class="tr"><div class="fi" style="width:1.1%;background:var(--frase)"></div></div><div class="val">+4</div></div>
+  <div class="hb"><div>Los otros 25 reels<small>rutas, paisajes y frases</small></div><div class="tr"><div class="fi" style="width:3.5%;background:var(--ruta)"></div></div><div class="val">+13</div></div>
+
+  <h2>Por qué funcionan</h2>
+  <table>
+    <tr><th>Reel</th><th>Vistas</th><th>Guardados</th><th>Compartidos</th><th>Seguidores</th><th>Por cada 1.000 vistas</th></tr>
+    <tr class="win"><td><b>Amor bonito</b> (28 jul)</td><td>173.000</td><td>3.412</td><td>1.246</td><td><b>371</b></td><td><b>2,1</b></td></tr>
+    <tr class="win"><td><b>Matrículas abiertas</b> (23 ago)</td><td>91.269</td><td>499</td><td>1.800</td><td><b>162</b></td><td><b>1,8</b></td></tr>
+    <tr><td>Tengo frío y miedo (27 sep)</td><td>47.558</td><td>207</td><td>437</td><td>10</td><td>0,2</td></tr>
+    <tr><td>Enamorado (8 sep)</td><td>12.270</td><td>50</td><td>78</td><td>4</td><td>0,3</td></tr>
+    <tr><td>Simplemente viaja (23 ago)</td><td>6.406</td><td>14</td><td>7</td><td>2</td><td>0,3</td></tr>
+    <tr><td>Los otros 25 reels</td><td>52.548</td><td>—</td><td>—</td><td>13</td><td>0,25</td></tr>
+  </table>
+
+  <div class="g2" style="margin-top:10px">
+    <div class="callout p" style="margin:0"><b>La fórmula ganadora:</b> tú en la moto + un diálogo corto en pantalla ("Me dijeron… / Naa, yo…") + tono seguro o pícaro sobre amor o fidelidad + audio en tendencia. Hace que la gente se la mande a su pareja o a sus amigos.</div>
+    <div class="callout g" style="margin:0"><b>El extra de "Matrículas":</b> lo hiciste en colaboración con tu amigo @jhonnytorr3s, así que salió en los dos perfiles. Las colaboraciones con amigos moteros multiplican el alcance.</div>
+  </div>
+  <div class="num">2</div>
+</section>
+
+<!-- 3. RITMO Y HORARIO -->
+<section class="page">
+  <div class="kicker">Constancia y horario</div>
+  <h1>Cuando publicas, creces. Cuando paras, caes.</h1>
+
+  <h2>Reels propios publicados y sus vistas, por mes</h2>
+  <svg viewBox="0 0 640 230" width="100%">
+    <g font-family="Segoe UI, Arial" font-size="11" fill="#5d6779">
+      <line x1="40" y1="190" x2="620" y2="190" stroke="#e3e7ee"/>
+      <text x="115" y="210" text-anchor="middle">Agosto (desde el 16)</text><text x="265" y="210" text-anchor="middle">Septiembre</text><text x="415" y="210" text-anchor="middle">Octubre</text><text x="565" y="210" text-anchor="middle">Noviembre</text>
+    </g>
+    <rect x="70" y="20" width="90" height="170" rx="6" fill="#e0457b"/>
+    <rect x="220" y="74.5" width="90" height="115.5" rx="6" fill="#8b5cf6"/>
+    <rect x="370" y="182.1" width="90" height="7.9" rx="4" fill="#2f7cf6"/>
+    <rect x="520" y="188" width="90" height="2" fill="#d9443a"/>
+    <g font-family="Segoe UI, Arial" font-weight="800" font-size="13" fill="#0f1b2d" text-anchor="middle">
+      <text x="115" y="14">123.052 vistas</text><text x="265" y="68">83.601 vistas</text><text x="415" y="175">5.709 vistas</text><text x="565" y="180" fill="#d9443a">0 vistas</text>
+    </g>
+    <g font-family="Segoe UI, Arial" font-weight="700" font-size="12" fill="#fff" text-anchor="middle">
+      <text x="115" y="110">13 reels</text><text x="265" y="140">13 reels</text>
+    </g>
+    <g font-family="Segoe UI, Arial" font-weight="700" font-size="11" fill="#5d6779" text-anchor="middle">
+      <text x="415" y="160">4 reels</text><text x="565" y="165">0 reels</text>
+    </g>
+  </svg>
+  <div class="callout"><b>Llevas 18 días sin publicar un reel propio</b> (el último fue el 21 de octubre). Instagram deja de mostrar a quien no publica. Lo primero es volver a publicar todos los días.</div>
+
+  <h2>A qué hora está conectado tu público</h2>
+  <svg viewBox="0 0 640 210" width="100%">
+    <g font-family="Segoe UI, Arial" font-size="11" fill="#5d6779" text-anchor="middle">
+      <line x1="30" y1="170" x2="620" y2="170" stroke="#e3e7ee"/>
+      <text x="67" y="188">12 a. m.</text><text x="140" y="188">3 a. m.</text><text x="213" y="188">6 a. m.</text><text x="286" y="188">9 a. m.</text><text x="359" y="188">12 p. m.</text><text x="432" y="188">3 p. m.</text><text x="505" y="188">6 p. m.</text><text x="578" y="188">9 p. m.</text>
+    </g>
+    <g fill="#b9c2d0">
+      <rect x="45" y="134" width="44" height="36" rx="4"/><rect x="118" y="81" width="44" height="89" rx="4"/><rect x="191" y="34" width="44" height="136" rx="4"/>
+      <rect x="264" y="23" width="44" height="147" rx="4" fill="#ffb38a"/><rect x="337" y="21" width="44" height="149" rx="4" fill="#ff6b1a"/><rect x="410" y="16" width="44" height="154" rx="4" fill="#ff6b1a"/>
+      <rect x="483" y="26" width="44" height="144" rx="4" fill="#ffb38a"/><rect x="556" y="101" width="44" height="69" rx="4"/>
+    </g>
+    <g font-family="Segoe UI, Arial" font-size="10.5" font-weight="700" fill="#0f1b2d" text-anchor="middle">
+      <text x="67" y="128">252</text><text x="140" y="75">621</text><text x="213" y="28">950</text><text x="286" y="17">1.028</text><text x="359" y="15">1.042</text><text x="432" y="10">1.078</text><text x="505" y="20">1.004</text><text x="578" y="95">480</text>
+    </g>
+  </svg>
+  <p class="cap">Seguidores conectados por franja horaria (panel profesional de Instagram).</p>
+  <div class="callout g"><b>Publica a la 1:00 p. m.</b> Así el reel ya está circulando cuando llega el pico de las 3 p. m. y aguanta hasta las 6 p. m. Evita publicar después de las 8 p. m.</div>
+  <div class="num">3</div>
+</section>
+
+<!-- 4. CÓMO MEJORAR -->
+<section class="page">
+  <div class="kicker">Cómo mejorar</div>
+  <h1>6 cambios basados en tus números</h1>
+
+  <ol class="steps">
+    <li><div><b>Vuelve a publicar hoy, y todos los días.</b> Tus meses con 13 reels sumaron 83.000–123.000 vistas; el de 4 reels, 5.700. Un reel al día de lunes a sábado.</div></li>
+    <li><div><b>La mitad de tu contenido: amor con actitud.</b> Diálogo corto en pantalla ("Me dijeron… / Naa, yo…"), tú en la moto, tono seguro o pícaro. Es lo que trajo 533 de tus seguidores.</div></li>
+    <li><div><b>Convierte "Matrículas" en una serie.</b> "Clases de motero" con tu amigo, publicada en colaboración: clase 2, clase 3… Así quien vio la primera tiene motivo para seguirte.</div></li>
+    <li><div><b>Menos frases tristes, más seguras.</b> Las tristes tienen vistas, pero casi no traen seguidores (0,2–0,3 por cada 1.000 vistas). Déjalas para una vez por semana.</div></li>
+    <li><div><b>Nunca publiques solo paisaje o ruta.</b> "Vamos a rodar" o "Simplemente viaja" se quedan en 2.000–6.000 vistas. Ponle siempre una frase o una situación encima.</div></li>
+    <li><div><b>Publica a la 1:00 p. m.</b> y comparte cada reel en tus historias y en Facebook, que ya te aporta entre 400 y 4.000 vistas extra por reel.</div></li>
+  </ol>
+
+  <h2>Sobre la voz: corrijo mi recomendación con tus datos</h2>
+  <div class="g2">
+    <div class="card"><h3>Amor con actitud y humor</h3><p class="cap" style="margin:0"><b>Texto en pantalla + audio en tendencia, sin hablar.</b> Así se hicieron tus 2 reels ganadores. No cambies lo que funciona.</p></div>
+    <div class="card"><h3>Frase reflexiva y rutas</h3><p class="cap" style="margin:0"><b>Con tu voz.</b> Aquí es donde pruebas si la voz sube los seguidores por cada 1.000 vistas.</p></div>
+  </div>
+
+  <h2>Metas para los próximos 30 días</h2>
+  <div class="g3">
+    <div class="card"><div class="cap">Reels propios</div><div class="big">26</div><div class="cap">hoy: 0 en noviembre</div></div>
+    <div class="card"><div class="cap">Seguidores por cada 1.000 vistas</div><div class="big">1,5+</div><div class="cap">hoy: 0,9 de media en 90 días</div></div>
+    <div class="card dark"><div class="cap">Seguidores</div><div class="big">7.000</div><div class="cap">realista · 10.000 si sale otro reel de 150.000 vistas</div></div>
+  </div>
+  <div class="num">4</div>
+</section>
+
+<!-- 5. CALENDARIO 1 -->
+<section class="page">
+  <div class="kicker">Calendario · semanas 1 y 2</div>
+  <h1>Qué publicar cada día</h1>
+  <p class="cap" style="margin-bottom:6px">Publicar a la <b>1:00 p. m.</b> · <span class="v txt">Texto + audio</span> = frase en pantalla con audio en tendencia, sin hablar · <span class="v voz">Tu voz</span> = narras tú · Domingo: grabar.</p>
+  <table>
+    <tr><th>Día</th><th>Formato</th><th>Qué pones o dices</th><th>Cómo</th><th>Dura</th></tr>
+    <tr><td><b>Lun 9</b></td><td><span class="tag t-amor">Amor con actitud</span></td><td>"Me dijeron: te dejaron por otro. / Naa, yo me fui a rodar y ella se quedó sin el mejor copiloto."</td><td><span class="v txt">Texto + audio</span></td><td>8 s</td></tr>
+    <tr><td><b>Mar 10</b></td><td><span class="tag t-ruta">Ruta con frase</span></td><td>"Rodar barato #1: el mejor plan de Yopal con $20.000 de gasolina."</td><td><span class="v voz">Tu voz</span></td><td>25 s</td></tr>
+    <tr><td><b>Mié 11</b></td><td><span class="tag t-humor">Clases de motero</span></td><td>"Clase 2: cómo responder cuando ella pregunta '¿la moto o yo?'" (con tu amigo, en colaboración)</td><td><span class="v aud">Audio tendencia</span></td><td>10 s</td></tr>
+    <tr><td><b>Jue 12</b></td><td><span class="tag t-amor">Amor con actitud</span></td><td>"Me preguntaron si estaba soltero. / Naa, tengo una relación seria con la carretera."</td><td><span class="v txt">Texto + audio</span></td><td>8 s</td></tr>
+    <tr><td><b>Vie 13</b></td><td><span class="tag t-humor">Humor motero</span></td><td>"El bro que siempre dice 'yo pongo la gasolina'… y nunca la pone."</td><td><span class="v aud">Audio tendencia</span></td><td>8 s</td></tr>
+    <tr><td><b>Sáb 14</b></td><td><span class="tag t-frase">Frase reflexiva</span></td><td>"Tengo frío y miedo… pero nunca me bajo de la moto."</td><td><span class="v voz">Tu voz</span></td><td>10 s</td></tr>
+    <tr class="sun"><td>Dom 15</td><td><span class="tag t-gr">Grabar</span></td><td>Graba 4 frases de amor, 1 ruta y la clase 3 con tu amigo.</td><td>—</td><td>—</td></tr>
+    <tr><td><b>Lun 16</b> <span class="cap">festivo</span></td><td><span class="tag t-amor">Amor con actitud</span></td><td>"Me dijeron: los moteros no se enamoran. / Naa, nos enamoramos… pero primero le preguntamos a la moto."</td><td><span class="v txt">Texto + audio</span></td><td>8 s</td></tr>
+    <tr><td><b>Mar 17</b></td><td><span class="tag t-ruta">Ruta con frase</span></td><td>"Yopal de noche en moto: el plan gratis que nadie hace."</td><td><span class="v voz">Tu voz</span></td><td>20 s</td></tr>
+    <tr><td><b>Mié 18</b></td><td><span class="tag t-humor">Clases de motero</span></td><td>"Clase 3: qué significa 'ya voy saliendo' para un motero." (con tu amigo)</td><td><span class="v aud">Audio tendencia</span></td><td>10 s</td></tr>
+    <tr><td><b>Jue 19</b></td><td><span class="tag t-amor">Amor con actitud</span></td><td>"Me dijeron: te van a romper el corazón. / Naa, a mí lo único que me rompen es el retrovisor."</td><td><span class="v txt">Texto + audio</span></td><td>8 s</td></tr>
+    <tr><td><b>Vie 20</b></td><td><span class="tag t-humor">Humor motero</span></td><td>"POV: le dijiste a tu mamá que ibas despacio."</td><td><span class="v aud">Audio tendencia</span></td><td>8 s</td></tr>
+    <tr><td><b>Sáb 21</b></td><td><span class="tag t-frase">Frase reflexiva</span></td><td>"No necesito ir lejos para sentirme libre. Me basta Yopal y mi moto."</td><td><span class="v voz">Tu voz</span></td><td>10 s</td></tr>
+    <tr class="sun"><td>Dom 22</td><td><span class="tag t-gr">Grabar</span></td><td>Revisa qué frase de amor tuvo más compartidos y haz 2 parecidas.</td><td>—</td><td>—</td></tr>
+  </table>
+  <div class="num">5</div>
+</section>
+
+<!-- 6. CALENDARIO 2 -->
+<section class="page">
+  <div class="kicker">Calendario · semanas 3, 4 y cierre</div>
+  <h1>Qué publicar cada día</h1>
+  <table>
+    <tr><th>Día</th><th>Formato</th><th>Qué pones o dices</th><th>Cómo</th><th>Dura</th></tr>
+    <tr><td><b>Lun 23</b></td><td><span class="tag t-amor">Amor con actitud</span></td><td>"Si te subes a mi moto, te subes a mi vida. / Pero el casco te lo pones tú."</td><td><span class="v txt">Texto + audio</span></td><td>8 s</td></tr>
+    <tr><td><b>Mar 24</b></td><td><span class="tag t-ruta">Ruta con frase</span></td><td>"Ida y vuelta a un pueblo cerca de Yopal por menos de $___."</td><td><span class="v voz">Tu voz</span></td><td>25 s</td></tr>
+    <tr><td><b>Mié 25</b></td><td><span class="tag t-humor">Clases de motero</span></td><td>"Clase 4: fidelidad o peligro, versión aguacero." (con tu amigo)</td><td><span class="v aud">Audio tendencia</span></td><td>10 s</td></tr>
+    <tr><td><b>Jue 26</b></td><td><span class="tag t-amor">Amor con actitud</span></td><td>"Me dijeron: ese man solo piensa en la moto. / Naa, también pienso en la gasolina."</td><td><span class="v txt">Texto + audio</span></td><td>8 s</td></tr>
+    <tr><td><b>Vie 27</b></td><td><span class="tag t-humor">Humor motero</span></td><td>"Tipos de moteros en Yopal: ¿cuál es usted? Etiquete al suyo."</td><td><span class="v aud">Audio tendencia</span></td><td>10 s</td></tr>
+    <tr><td><b>Sáb 28</b></td><td><span class="tag t-frase">Frase reflexiva</span></td><td>"Rodar solo no es soledad: es la única hora del día que es mía."</td><td><span class="v voz">Tu voz</span></td><td>10 s</td></tr>
+    <tr class="sun"><td>Dom 29</td><td><span class="tag t-gr">Grabar</span></td><td>Rodada con amigos o un motoclub: graba la clase 5 y 3 frases.</td><td>—</td><td>—</td></tr>
+    <tr><td><b>Lun 30</b></td><td><span class="tag t-amor">Amor con actitud</span></td><td>"No me fui por otra. / Me fui a rodar y descubrí que estaba mejor solo."</td><td><span class="v txt">Texto + audio</span></td><td>8 s</td></tr>
+    <tr><td><b>Mar 1</b></td><td><span class="tag t-ruta">Ruta con frase</span></td><td>"Así rueda Yopal": la rodada del domingo con amigos o el motoclub.</td><td><span class="v voz">Tu voz</span></td><td>20 s</td></tr>
+    <tr><td><b>Mié 2</b></td><td><span class="tag t-humor">Clases de motero</span></td><td>"Clase 5: cómo pedirle a ella que se suba a la moto (y que no se baje)." (con tu amigo)</td><td><span class="v aud">Audio tendencia</span></td><td>10 s</td></tr>
+    <tr><td><b>Jue 3</b></td><td><span class="tag t-amor">Amor con actitud</span></td><td>"Me dijeron: busca a alguien que te dé paz. / Naa, la paz la encuentro en cada curva."</td><td><span class="v txt">Texto + audio</span></td><td>8 s</td></tr>
+    <tr><td><b>Vie 4</b></td><td><span class="tag t-humor">Humor motero</span></td><td>"Diciembre en moto: lo que nadie te advierte."</td><td><span class="v aud">Audio tendencia</span></td><td>10 s</td></tr>
+    <tr><td><b>Sáb 5</b></td><td><span class="tag t-frase">Frase reflexiva</span></td><td>"Este año la moto me enseñó más que cualquier persona."</td><td><span class="v voz">Tu voz</span></td><td>10 s</td></tr>
+    <tr class="sun"><td>Dom 6</td><td><span class="tag t-gr">Grabar</span></td><td>Tomas para la noche de velitas del lunes 7.</td><td>—</td><td>—</td></tr>
+    <tr><td><b>Lun 7</b></td><td><span class="tag t-amor">Amor con actitud</span></td><td>"Prendí una vela por cada persona que se fue. / Naa, mentira: me fui a rodar." (noche de velitas)</td><td><span class="v txt">Texto + audio</span></td><td>8 s</td></tr>
+    <tr><td><b>Mar 8</b> <span class="cap">festivo</span></td><td><span class="tag t-humor">Clases de motero</span></td><td>"Clase final del año: lo que aprendimos rodando." (con tu amigo)</td><td><span class="v aud">Audio tendencia</span></td><td>12 s</td></tr>
+  </table>
+  <div class="callout g"><b>Regla de las 48 horas:</b> si un reel pasa de 20.000 vistas, publica su "parte 2" en menos de 48 horas, aunque tengas que cambiar el calendario.</div>
+  <div class="num">6</div>
+</section>
+
+<!-- 7. CÓMO GRABAR Y RUTINA -->
+<section class="page">
+  <div class="kicker">Cómo grabarlo y la rutina</div>
+  <h1>Plantilla y rutina diaria</h1>
+
+  <h2>Plantilla del reel de amor con actitud (tu fórmula ganadora)</h2>
+  <table>
+    <tr><th style="width:24mm">Segundo</th><th>En pantalla</th><th>Qué se ve</th></tr>
+    <tr><td><b>0–3</b></td><td>Primera línea: "Me dijeron: …" (lo que te dicen)</td><td>Tú en la moto con el casco puesto, de frente o rodando en curva</td></tr>
+    <tr><td><b>3–7</b></td><td>Tu respuesta: "Naa, yo…" (la línea con actitud)</td><td>La misma toma, o te giras hacia la cámara</td></tr>
+    <tr><td><b>7–8</b></td><td>Nada: deja que se lea y que suene el audio</td><td>Arrancas o subes el visor</td></tr>
+  </table>
+  <p class="cap" style="margin-top:5px">Audio en tendencia, letra blanca con borde en el centro, ubicación "Yopal" y una descripción corta con pregunta: "¿Fidelidad o peligro? 👀".</p>
+
+  <h2>Rutina diaria (40 minutos)</h2>
+  <table>
+    <tr><th style="width:30mm">Hora</th><th>Qué hacer</th></tr>
+    <tr><td><b>12:30 p. m.</b></td><td>Comenta en 10 cuentas moteras grandes de Colombia algo con gracia, nunca "buen video".</td></tr>
+    <tr><td><b>1:00 p. m.</b></td><td>Publica el reel y compártelo en tus historias y en Facebook.</td></tr>
+    <tr><td><b>1:00–2:00 p. m.</b></td><td>Responde todos los comentarios con una pregunta de vuelta.</td></tr>
+    <tr><td><b>Domingo</b></td><td>Graba la semana y mira, en cada reel, los compartidos y los seguidores (en "Ver insights").</td></tr>
+  </table>
+
+  <h2>Siempre y nunca</h2>
+  <div class="g2">
+    <div class="card"><h3 style="color:var(--ok)">✓ Siempre</h3><p class="cap" style="margin:0">Publicar todos los días · celular en soporte, nunca en la mano rodando · casco y guantes a cámara · las colaboraciones con clientes, fuera de la ventana principal.</p></div>
+    <div class="card"><h3 style="color:var(--red)">✕ Nunca</h3><p class="cap" style="margin:0">Pasar más de 2 días sin publicar · reels de solo paisaje · velocidad o piques en vía pública · comprar seguidores · copiar frases de otras páginas tal cual.</p></div>
+  </div>
+  <div class="num">7</div>
+</section>
+
+</body>
+</html>

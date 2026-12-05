@@ -1,0 +1,269 @@
+<title>Clientes Yopal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: a prospecting desk — goal strip on top, filter bar, then a ranked list of business rows that open into contact + message + follow-up */
+:root {
+  --bg: #f4f5f2; --surface: #ffffff; --fg: #17201b; --muted: #5d6963; --line: #dde2dc;
+  --accent: #c9502a; --accent-soft: #fbe8e0;
+  --alta: #c9502a; --media: #b98510; --baja: #8a958f;
+  --ig: #b33d86; --wa: #1f8a5b; --call: #2f6fbf; --visit: #7a6a55;
+  --ok: #1f8a5b; --ok-soft: #e1f2e9; --warn-soft: #fff4dc;
+  --display: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111714; --surface: #19211d; --fg: #e7ece9; --muted: #9aa7a0; --line: #2b3530;
+  --accent: #ec7a50; --accent-soft: #3a2219; --alta: #ec7a50; --media: #e0ad3c; --baja: #87938d;
+  --ig: #e07ab8; --wa: #4cc28a; --call: #6aa3ea; --visit: #c2ad8e; --ok: #4cc28a; --ok-soft: #173126; --warn-soft: #3a3016; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #111714; --surface: #19211d; --fg: #e7ece9; --muted: #9aa7a0; --line: #2b3530;
+  --accent: #ec7a50; --accent-soft: #3a2219; --alta: #ec7a50; --media: #e0ad3c; --baja: #87938d;
+  --ig: #e07ab8; --wa: #4cc28a; --call: #6aa3ea; --visit: #c2ad8e; --ok: #4cc28a; --ok-soft: #173126; --warn-soft: #3a3016; color-scheme: dark }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-block: 26px 60px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { font-family: var(--display); font-size: clamp(34px, 6vw, 52px); line-height: 1; margin: 0; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.sub { color: var(--muted); margin: 8px 0 0; max-width: 70ch; }
+.goal { margin: 20px 0 14px; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 10px; }
+.k { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.k b { display: block; font-family: var(--display); font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
+.k span { color: var(--muted); font-size: 13px; }
+.k.goalk { border-color: var(--ok); }
+.prog { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; margin-top: 8px; }
+.prog i { display: block; height: 100%; background: var(--ok); width: 0; transition: width .3s; }
+.notice { background: var(--warn-soft); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: 13px; margin-bottom: 10px; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 0; border-block: 1px solid var(--line); margin-bottom: 12px; position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 5; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 10; }
+.bar input[type=search], .bar select { font: inherit; font-size: 14px; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; }
+.bar input[type=search] { flex: 1 1 200px; min-width: 0; }
+.chip { font: inherit; font-size: 13px; font-weight: 600; border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 99px; padding: 6px 11px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.count { color: var(--muted); font-size: 13px; margin-left: auto; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.list { display: grid; gap: 8px; }
+.row { background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--baja); border-radius: 10px; }
+.row[data-p="Alta"] { border-left-color: var(--alta); } .row[data-p="Media"] { border-left-color: var(--media); }
+.row.st-cliente { background: var(--ok-soft); }
+.row.st-descartado, .row.st-no { opacity: .6; }
+.head { display: grid; grid-template-columns: 44px minmax(0,1fr) auto; gap: 12px; align-items: center; padding: 10px 14px; cursor: pointer; }
+.rank { font-family: var(--display); font-size: 20px; color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
+.name { font-weight: 600; font-size: 15px; overflow-wrap: anywhere; }
+.meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 2px; }
+.pills { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.pill { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 3px 8px; border-radius: 99px; color: var(--surface); background: var(--baja); white-space: nowrap; }
+.pill.ch-Instagram { background: var(--ig); } .pill.ch-WhatsApp { background: var(--wa); } .pill.ch-Llamada { background: var(--call); } .pill.ch-Visita { background: var(--visit); }
+.pill.p-Alta { background: var(--alta); } .pill.p-Media { background: var(--media); }
+.st { font: inherit; font-size: 13px; border: 1px solid var(--line); border-radius: 8px; padding: 4px 6px; background: var(--surface); color: var(--fg); }
+.body { border-top: 1px solid var(--line); padding: 14px; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.3fr); gap: 16px; }
+.body h3 { font-family: var(--display); font-size: 18px; margin: 0 0 6px; }
+.facts { display: grid; gap: 6px; font-size: 14px; }
+.facts .lbl { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.facts a { color: var(--accent); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+.facts a:hover { text-decoration: underline; }
+.diag { background: var(--accent-soft); border-radius: 8px; padding: 8px 10px; font-size: 14px; }
+.msg { white-space: pre-line; font-size: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; max-height: 260px; overflow: auto; }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.btn { font: inherit; font-size: 13px; font-weight: 600; border: 1px solid var(--line); border-radius: 8px; padding: 7px 11px; background: var(--surface); color: var(--fg); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+.btn.primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.btn.wa { background: var(--wa); color: #fff; border-color: var(--wa); }
+.btn.ig { background: var(--ig); color: #fff; border-color: var(--ig); }
+.notes { display: grid; gap: 6px; margin-top: 6px; }
+.note { font-size: 13px; border-left: 3px solid var(--line); padding: 2px 8px; }
+.note time { color: var(--muted); font-size: 12px; margin-right: 6px; font-variant-numeric: tabular-nums; }
+textarea { font: inherit; font-size: 14px; width: 100%; min-height: 60px; border: 1px solid var(--line); border-radius: 8px; padding: 8px; background: var(--surface); color: var(--fg); resize: vertical; }
+.more { display: block; margin: 16px auto; }
+.empty { text-align: center; color: var(--muted); padding: 40px 0; }
+footer { color: var(--muted); font-size: 12px; margin-top: 24px; max-width: 80ch; }
+@media (max-width: 760px) {
+  .goal { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .head { grid-template-columns: 34px minmax(0,1fr); }
+  .pills { grid-column: 1 / -1; justify-content: flex-start; }
+  .body { grid-template-columns: minmax(0,1fr); }
+  .count { margin-left: 0; width: 100%; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Prospección · Yopal, Casanare</div>
+    <h1>Clientes Yopal</h1>
+    <p class="sub">Negocios de Yopal ordenados por oportunidad, con el canal para contactarlos, un mensaje personalizado y tu seguimiento. Cada cambio de estado y cada nota se guardan solos.</p>
+  </header>
+
+  <section class="goal" aria-label="Resumen">
+    <div class="k"><b id="k-total">–</b><span>negocios en la lista</span></div>
+    <div class="k"><b id="k-alta">–</b><span>prioridad alta</span></div>
+    <div class="k"><b id="k-cont">0</b><span>ya contactados</span></div>
+    <div class="k"><b id="k-conv">0</b><span>en conversación</span></div>
+    <div class="k goalk"><b><span id="k-cli">0</span> / 10</b><span>clientes nuevos esta semana</span><div class="prog"><i id="k-prog"></i></div></div>
+  </section>
+
+  <div id="notice" class="notice" hidden></div>
+
+  <div class="bar" role="search">
+    <input type="search" id="q" placeholder="Buscar negocio, categoría o @cuenta" aria-label="Buscar">
+    <div role="group" aria-label="Canal" style="display:flex;gap:6px;flex-wrap:wrap">
+      <button class="chip" data-ch="" aria-pressed="true">Todos</button>
+      <button class="chip" data-ch="Instagram" aria-pressed="false">Instagram</button>
+      <button class="chip" data-ch="WhatsApp" aria-pressed="false">WhatsApp</button>
+      <button class="chip" data-ch="Llamada" aria-pressed="false">Llamada</button>
+      <button class="chip" data-ch="Visita" aria-pressed="false">Visita</button>
+    </div>
+    <select id="fp" aria-label="Prioridad"><option value="">Toda prioridad</option><option>Alta</option><option>Media</option><option>Baja</option></select>
+    <select id="fc" aria-label="Categoría"><option value="">Todas las categorías</option></select>
+    <select id="fe" aria-label="Estado"><option value="">Todo estado</option></select>
+    <select id="fi" aria-label="Instagram"><option value="">Instagram: todos</option><option value="activo">Activo</option><option value="poco activo">Poco activo</option><option value="inactivo">Abandonado</option><option value="vacío">Vacío</option><option value="sin perfil">Sin perfil</option><option value="por confirmar">Por confirmar</option><option value="sin verificar">Sin verificar</option></select>
+    <label class="chip" style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="fw"> Lista de esta semana</label>
+    <span class="count" id="count"></span>
+  </div>
+
+  <div class="list" id="list"><p class="empty">Cargando negocios…</p></div>
+  <button class="btn more" id="more" hidden>Mostrar más</button>
+
+  <footer>Datos de Google Maps e Instagram revisados el 15 y 16 de noviembre de 2026. Los teléfonos son los públicos de cada negocio en Google. "Instagram sin verificar" significa que no se buscó su perfil: revísalo antes de escribir. El estado y las notas se guardan en tu cuenta y los verás igual cada vez que abras esta lista.</footer>
+</div>
+
+<script>
+const ESTADOS = ["Por contactar","Contactado","Respondió","Interesado","Video de prueba","Cliente","No interesado","Descartado"];
+const EN_CONV = new Set(["Respondió","Interesado","Video de prueba"]);
+let DATA = [], STATE = {}, db = null, shown = 60, open = new Set(), filtCh = "";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = n => (n ?? 0).toLocaleString("es-CO");
+const today = () => new Date().toISOString().slice(0,10);
+
+ESTADOS.forEach(e => $("fe").add(new Option(e, e)));
+
+function st(id) { return STATE[id] || { estado: "Por contactar", notas: [] }; }
+
+function localLoad() { try { return JSON.parse(localStorage.getItem("crm-yopal") || "{}"); } catch (e) { return {}; } }
+function localSave() { try { localStorage.setItem("crm-yopal", JSON.stringify(STATE)); } catch (e) {} }
+
+async function save(id, patch) {
+  const cur = st(id);
+  const next = { estado: cur.estado, notas: cur.notas || [], ...patch, actualizado: new Date().toISOString() };
+  STATE[id] = next;
+  render(false);
+  if (db) {
+    try { await db.collection("seguimiento").doc(id).set(next); }
+    catch (e) { showNotice("No se pudo guardar en tu cuenta (" + (e.code || "error") + "). Se guardó en este navegador."); localSave(); }
+  } else { localSave(); }
+}
+
+function showNotice(t) { const n = $("notice"); n.textContent = t; n.hidden = false; }
+
+function filtered() {
+  const q = $("q").value.trim().toLowerCase(), p = $("fp").value, c = $("fc").value, e = $("fe").value, ig = $("fi").value, w = $("fw").checked;
+  return DATA.filter(b => (!filtCh || b.canal === filtCh) && (!p || b.prioridad === p) && (!c || b.cat === c) && (!ig || b.igEstado === ig)
+    && (!e || st(b.id).estado === e) && (!w || b.semana)
+    && (!q || (b.nombre + " " + b.cat + " " + b.tipo + " " + (b.ig || "")).toLowerCase().includes(q)));
+}
+
+function kpis() {
+  const vals = DATA.map(b => st(b.id).estado);
+  $("k-total").textContent = fmt(DATA.length);
+  $("k-alta").textContent = DATA.filter(b => b.prioridad === "Alta").length;
+  $("k-cont").textContent = vals.filter(v => v !== "Por contactar").length;
+  $("k-conv").textContent = vals.filter(v => EN_CONV.has(v)).length;
+  const cli = vals.filter(v => v === "Cliente").length;
+  $("k-cli").textContent = cli; $("k-prog").style.width = Math.min(100, cli * 10) + "%";
+}
+
+function rowHTML(b) {
+  const s = st(b.id), isOpen = open.has(b.id);
+  const cls = s.estado === "Cliente" ? "st-cliente" : s.estado === "Descartado" ? "st-descartado" : s.estado === "No interesado" ? "st-no" : "";
+  const google = b.resenas ? `${b.estrellas}★ · ${fmt(b.resenas)} reseñas` : "";
+  const igTxt = b.ig ? `@${b.ig}${b.igSeg != null ? " · " + fmt(b.igSeg) + " seg." : ""}` : "sin Instagram";
+  const opts = ESTADOS.map(e => `<option${e === s.estado ? " selected" : ""}>${e}</option>`).join("");
+  let body = "";
+  if (isOpen) {
+    const tel = b.tel ? `<div><span class="lbl">Teléfono</span><br>${esc(b.tel)}</div>` : "";
+    const waBtn = b.wa ? `<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${b.wa}?text=${encodeURIComponent(b.mensaje)}">Abrir WhatsApp con el mensaje</a>` : "";
+    const igBtn = b.ig ? `<a class="btn ig" target="_blank" rel="noopener" href="https://www.instagram.com/${encodeURIComponent(b.ig)}/">Abrir Instagram</a>` : "";
+    const maps = `<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.nombre + " Yopal")}">Ver en Google Maps</a>`;
+    const notas = (s.notas || []).slice().reverse().map(n => `<div class="note"><time>${esc(n.f)}</time>${esc(n.t)}</div>`).join("") || `<div class="note" style="color:var(--muted)">Sin notas todavía.</div>`;
+    body = `<div class="body">
+      <div class="facts">
+        <div class="diag">${esc(b.diagnostico)}${b.nota ? "<br><b>" + esc(b.nota) + "</b>" : ""}</div>
+        <div><span class="lbl">Categoría</span><br>${esc(b.cat)}${b.tipo && b.tipo !== b.cat ? " · " + esc(b.tipo) : ""}</div>
+        ${google ? `<div><span class="lbl">Google</span><br>${google}</div>` : ""}
+        ${tel}
+        <div><span class="lbl">Instagram</span><br>${esc(igTxt)}${b.igUlt ? " · última publicación " + esc(b.igUlt) : ""}${b.igReels ? " · videos " + esc(b.igReels) : ""}</div>
+        <div class="btns">${waBtn}${igBtn}${maps}</div>
+      </div>
+      <div>
+        <h3>Mensaje para ${esc(b.canal === "Instagram" ? "Instagram" : b.canal === "WhatsApp" ? "WhatsApp" : b.canal === "Llamada" ? "la llamada" : "la visita")}</h3>
+        <div class="msg" id="m-${b.id}">${esc(b.mensaje)}</div>
+        <div class="btns"><button class="btn primary" data-act="copy" data-id="${b.id}">Copiar mensaje</button>
+          <button class="btn" data-act="sent" data-id="${b.id}">Marcar como contactado hoy</button></div>
+        <h3 style="margin-top:12px">Seguimiento</h3>
+        <div class="notes">${notas}</div>
+        <textarea id="t-${b.id}" placeholder="Ej.: Me respondió la dueña, quiere el video del menú el jueves"></textarea>
+        <div class="btns"><button class="btn primary" data-act="note" data-id="${b.id}">Guardar nota</button></div>
+      </div></div>`;
+  }
+  return `<article class="row ${cls}" data-p="${b.prioridad}" data-id="${b.id}">
+    <div class="head" data-act="toggle" data-id="${b.id}">
+      <div class="rank">${b.rank}</div>
+      <div><div class="name">${esc(b.nombre)}</div>
+        <div class="meta"><span>${esc(b.cat)}</span>${google ? `<span>${google}</span>` : ""}<span>${esc(igTxt)}</span></div></div>
+      <div class="pills"><span class="pill p-${b.prioridad}">${b.prioridad}</span><span class="pill ch-${b.canal}">${b.canal}</span>
+        <select class="st" data-act="estado" data-id="${b.id}" aria-label="Estado de ${esc(b.nombre)}">${opts}</select></div>
+    </div>${body}</article>`;
+}
+
+function render(resetShown = true) {
+  if (resetShown) shown = 60;
+  const rows = filtered();
+  $("count").textContent = `${rows.length} de ${DATA.length}`;
+  $("list").innerHTML = rows.length ? rows.slice(0, shown).map(rowHTML).join("") : `<p class="empty">Ningún negocio coincide con estos filtros.</p>`;
+  $("more").hidden = rows.length <= shown;
+  kpis();
+}
+
+document.addEventListener("click", ev => {
+  const el = ev.target.closest("[data-act]"); if (!el) return;
+  const id = el.dataset.id, act = el.dataset.act;
+  if (act === "estado") return;
+  if (act === "toggle") { if (ev.target.closest("select")) return; open.has(id) ? open.delete(id) : open.add(id); render(false); return; }
+  if (act === "copy") {
+    const txt = $("m-" + id).textContent;
+    Promise.resolve().then(() => navigator.clipboard.writeText(txt)).then(() => { el.textContent = "Mensaje copiado"; setTimeout(() => el.textContent = "Copiar mensaje", 1500); })
+      .catch(() => { const r = document.createRange(); r.selectNodeContents($("m-" + id)); const s = getSelection(); s.removeAllRanges(); s.addRange(r); el.textContent = "Texto seleccionado: cópialo"; });
+  }
+  if (act === "sent") { const b = DATA.find(x => x.id === id); const cur = st(id); save(id, { estado: cur.estado === "Por contactar" ? "Contactado" : cur.estado, notas: [...(cur.notas || []), { f: today(), t: "Mensaje enviado por " + b.canal }] }); }
+  if (act === "note") { const t = $("t-" + id).value.trim(); if (!t) return; const cur = st(id); save(id, { notas: [...(cur.notas || []), { f: today(), t }] }); }
+});
+document.addEventListener("change", ev => {
+  const el = ev.target.closest("[data-act='estado']"); if (!el) return;
+  const id = el.dataset.id, cur = st(id), v = el.value;
+  save(id, { estado: v, notas: [...(cur.notas || []), { f: today(), t: "Estado: " + v }] });
+});
+$("more").addEventListener("click", () => { shown += 60; render(false); });
+document.querySelectorAll(".chip[data-ch]").forEach(c => c.addEventListener("click", () => {
+  filtCh = c.dataset.ch; document.querySelectorAll(".chip[data-ch]").forEach(x => x.setAttribute("aria-pressed", x === c ? "true" : "false")); render();
+}));
+["q","fp","fc","fe","fi","fw"].forEach(id => $(id).addEventListener(id === "q" ? "input" : "change", () => render()));
+
+fetch("prospectos.json").then(r => r.json()).then(j => {
+  DATA = j.negocios;
+  [...new Set(DATA.map(b => b.cat))].sort().forEach(c => $("fc").add(new Option(c, c)));
+  STATE = localLoad();
+  render();
+}).catch(() => { $("list").innerHTML = `<p class="empty">No se pudo cargar la lista de negocios. Recarga la página.</p>`; });
+
+(async () => {
+  try { db = await window.claude?.use?.("db"); } catch (e) { db = null; }
+  if (!db) { showNotice("El guardado en tu cuenta no está disponible en esta vista; tus cambios se guardarán solo en este navegador."); return; }
+  const timer = setTimeout(() => showNotice("Todavía no se pudo leer tu seguimiento guardado; puede estar desactualizado."), 10000);
+  db.collection("seguimiento").onSnapshot(snap => {
+    if (!snap.metadata.fromCache) { clearTimeout(timer); $("notice").hidden = true; }
+    const next = {};
+    snap.docs.forEach(d => { next[d.id] = d.data(); });
+    STATE = next; localSave(); if (DATA.length) render(false);
+  }, err => { clearTimeout(timer); showNotice("No se pudo leer el seguimiento guardado (" + err.code + ")."); });
+})();
+</script>

@@ -1,0 +1,226 @@
+<title>Prospectos Yopal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one working column — summary strip, filter bar, then a ranked list of prospect rows with a priority stripe */
+:root {
+  --bg: #f5f6f3; --surface: #ffffff; --fg: #18211d; --muted: #5f6b65; --line: #dfe3dd;
+  --accent: #c9502a; --accent-soft: #fbe9e2;
+  --alta: #c9502a; --media: #c08a12; --baja: #7d8a84;
+  --ok: #1f8a5b; --ok-soft: #e2f3ea;
+  --display: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121815; --surface: #1a221e; --fg: #e8ece9; --muted: #9aa69f; --line: #2c3631;
+  --accent: #ec7a50; --accent-soft: #3a2219; --alta: #ec7a50; --media: #e0ad3c; --baja: #8d9a94;
+  --ok: #4cc28a; --ok-soft: #173126; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121815; --surface: #1a221e; --fg: #e8ece9; --muted: #9aa69f; --line: #2c3631;
+  --accent: #ec7a50; --accent-soft: #3a2219; --alta: #ec7a50; --media: #e0ad3c; --baja: #8d9a94;
+  --ok: #4cc28a; --ok-soft: #173126; color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 28px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header h1 { font-family: var(--display); font-size: clamp(34px, 6vw, 52px); line-height: 1; margin: 0; letter-spacing: .01em; text-wrap: balance; }
+header p { color: var(--muted); margin: 8px 0 0; max-width: 62ch; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+
+.summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 22px 0 18px; }
+.sum { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.sum b { display: block; font-family: var(--display); font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
+.sum span { color: var(--muted); font-size: 13px; }
+
+.bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 12px 0; border-block: 1px solid var(--line); margin-bottom: 14px; }
+.bar input[type=search], .bar select { font: inherit; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.bar input[type=search] { flex: 1 1 220px; min-width: 0; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { font: inherit; font-size: 13px; font-weight: 600; border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 99px; padding: 6px 12px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.count { color: var(--muted); font-size: 13px; margin-left: auto; }
+
+.list { display: grid; gap: 10px; }
+.row { display: grid; grid-template-columns: 6px minmax(0, 1fr); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.row.done { opacity: .62; }
+.stripe { background: var(--baja); }
+.row[data-p="Alta"] .stripe { background: var(--alta); }
+.row[data-p="Media"] .stripe { background: var(--media); }
+.inner { padding: 14px 16px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) auto; gap: 14px 20px; align-items: start; }
+.name { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.name h2 { font-family: var(--display); font-size: 22px; line-height: 1.1; margin: 0; }
+.handle { color: var(--accent); font-weight: 600; font-size: 14px; text-decoration: none; overflow-wrap: anywhere; }
+.handle:hover { text-decoration: underline; }
+.meta { color: var(--muted); font-size: 13px; margin-top: 2px; }
+.pill { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 99px; color: var(--surface); background: var(--baja); }
+.row[data-p="Alta"] .pill { background: var(--alta); } .row[data-p="Media"] .pill { background: var(--media); }
+.moto { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); }
+.stats { display: grid; grid-template-columns: repeat(3, auto); gap: 4px 16px; font-variant-numeric: tabular-nums; }
+.stats dt { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+.stats dd { margin: 0; font-weight: 600; }
+.stale { color: var(--alta); }
+.reelbar { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+.reelbar i { display: block; height: 6px; flex: 1; background: var(--line); border-radius: 99px; overflow: hidden; }
+.reelbar i::before { content: ""; display: block; height: 100%; width: var(--w); background: var(--fg); opacity: .55; }
+.text p { margin: 0 0 6px; font-size: 14px; }
+.text p b { font-weight: 600; }
+.act { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+.toggle { font: inherit; font-size: 13px; font-weight: 600; border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 8px; padding: 7px 10px; cursor: pointer; white-space: nowrap; }
+.row.done .toggle { background: var(--ok-soft); color: var(--ok); border-color: var(--ok); }
+.copy { font: inherit; font-size: 12px; border: 0; background: none; color: var(--muted); cursor: pointer; text-decoration: underline; padding: 0; }
+.msg { grid-column: 1 / -1; border-top: 1px dashed var(--line); padding-top: 10px; }
+.msg summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--accent); }
+.msgtext { white-space: pre-line; font-size: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin: 10px 0 8px; max-width: 75ch; }
+.copymsg { font: inherit; font-size: 13px; font-weight: 600; border: 0; border-radius: 8px; padding: 8px 12px; background: var(--fg); color: var(--bg); cursor: pointer; }
+.empty { text-align: center; color: var(--muted); padding: 40px 0; }
+footer { color: var(--muted); font-size: 12px; margin-top: 22px; max-width: 70ch; }
+
+@media (max-width: 760px) {
+  .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .inner { grid-template-columns: minmax(0, 1fr); }
+  .act { flex-direction: row; align-items: center; justify-content: space-between; }
+  .count { margin-left: 0; width: 100%; }
+}
+@media (prefers-reduced-motion: no-preference) { .row { transition: opacity .2s; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Revisado en Instagram · 15 nov 2026</div>
+    <h1>Prospectos Yopal</h1>
+    <p>20 negocios de Yopal que necesitan apoyo en video y redes, ordenados por oportunidad. Cada uno trae un mensaje listo para copiar y enviar por Instagram, con la oferta de 1 video de prueba gratis. Filtra, busca y marca a quién ya le escribiste.</p>
+  </header>
+
+  <section class="summary" aria-label="Resumen">
+    <div class="sum"><b id="s-total">20</b><span>negocios</span></div>
+    <div class="sum"><b id="s-alta">10</b><span>prioridad alta</span></div>
+    <div class="sum"><b id="s-stale">0</b><span>con 60+ días sin publicar</span></div>
+    <div class="sum"><b id="s-done">0</b><span>contactados (en este navegador)</span></div>
+  </section>
+
+  <div class="bar" role="search">
+    <input type="search" id="q" placeholder="Buscar negocio, cuenta o problema" aria-label="Buscar">
+    <div class="chips" role="group" aria-label="Prioridad">
+      <button class="chip" data-f="Todas" aria-pressed="true">Todas</button>
+      <button class="chip" data-f="Alta" aria-pressed="false">Alta</button>
+      <button class="chip" data-f="Media" aria-pressed="false">Media</button>
+      <button class="chip" data-f="Baja" aria-pressed="false">Baja</button>
+    </div>
+    <select id="cat" aria-label="Categoría"><option value="">Todas las categorías</option></select>
+    <select id="sort" aria-label="Ordenar">
+      <option value="prio">Ordenar: prioridad</option>
+      <option value="stale">Más días sin publicar</option>
+      <option value="fol">Más seguidores</option>
+    </select>
+    <label class="chip" style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="hide"> Ocultar contactados</label>
+    <span class="count" id="count"></span>
+  </div>
+
+  <div class="list" id="list"></div>
+
+  <footer>Datos tomados de los perfiles públicos de Instagram el 15 de noviembre de 2026. La fecha de la última publicación sale de las primeras publicaciones de cada perfil; si hay publicaciones fijadas antiguas puede variar un poco. "Contactado" se guarda solo en este navegador.</footer>
+</div>
+
+<script>
+const TODAY = new Date('2026-11-15T12:00:00');
+const DATA = [
+ ["Alta", "gimnasio_meta_prueba", "Gimnasio Meta Prueba", "Gimnasios", 2680, 270, "2026-09-18", 7, 12, "Dato de ejemplo: publica poco.", "Dato de ejemplo: reels con gancho.", false],
+ ["Alta", "taller_de_motos_motoruta_prueba", "Taller de motos MotoRuta Prueba", "Repuestos", 4599, 34, "2026-04-07", 4, 12, "Dato de ejemplo: publica poco.", "Dato de ejemplo: reels con gancho.", false],
+ ["Alta", "cafetería_miga_prueba", "Cafetería Miga Prueba", "Cafés", 810, 264, "2026-08-18", 0, 12, "Dato de ejemplo: publica poco.", "Dato de ejemplo: reels con gancho.", false],
+ ["Alta", "restaurante_sabor_prueba", "Restaurante Sabor Prueba", "Restaurantes", 3641, 171, "2026-10-17", 9, 12, "Dato de ejemplo: publica poco.", "Dato de ejemplo: reels con gancho.", false],
+ ["Baja", "hotel_brisa_demo", "Hotel Brisa Demo", "Hoteles", 1643, 146, "2026-08-17", 8, 12, "Dato de ejemplo: publica poco.", "Dato de ejemplo: reels con gancho.", false],
+ ["Media", "restaurante_mesa_ejemplo", "Restaurante Mesa Ejemplo", "Restaurantes", 4169, 131, "2026-09-09", 8, 12, "Dato de ejemplo: publica poco.", "Dato de ejemplo: reels con gancho.", false],
+ ["Alta", "hotel_palma_ficticio", "Hotel Palma Ficticio", "Hoteles", 3676, 75, "2026-07-04", 6, 12, "Dato de ejemplo: publica poco.", "Dato de ejemplo: reels con gancho.", false],
+ ["Media", "hotel_llano_ficticio", "Hotel Llano Ficticio", "Hoteles", 2598, 42, "2026-11-08", 6, 12, "Dato de ejemplo: publica poco.", "Dato de ejemplo: reels con gancho.", false],
+ ["Alta", "cafetería_grano_ejemplo", "Cafetería Grano Ejemplo", "Cafés", 1752, 160, "2026-02-25", 2, 12, "Dato de ejemplo: publica poco.", "Dato de ejemplo: reels con gancho.", false],
+ ["Baja", "hotel_garza_demo", "Hotel Garza Demo", "Hoteles", 3009, 78, "2026-05-05", 7, 12, "Dato de ejemplo: publica poco.", "Dato de ejemplo: reels con gancho.", false],
+ ["Alta", "restaurante_sazón_prueba", "Restaurante Sazón Prueba", "Restaurantes", 781, 208, "2026-08-06", 10, 12, "Dato de ejemplo: publica poco.", "Dato de ejemplo: reels con gancho.", false],
+ ["Alta", "cafetería_horno_prueba", "Cafetería Horno Prueba", "Cafés", 1332, 225, "2026-09-13", 5, 12, "Dato de ejemplo: publica poco.", "Dato de ejemplo: reels con gancho.", false]
+].map(([p,u,n,c,f,posts,last,r,rt,prob,offer,moto],i)=>({i,p,u,n,c,f,posts,last,r,rt,prob,offer,moto,
+  days: last ? Math.round((TODAY - new Date(last+'T12:00:00'))/864e5) : null}));
+
+const FIRMA = "\n\nSoy Diego Orthiz (@soydiegoorthiz), creador de contenido aquí en Yopal. Mis reels han pasado las 170 mil visualizaciones.\n\nQuiero hacerles un video de prueba totalmente gratis y sin compromiso. Solo necesito que me cuenten más o menos cómo se lo imaginan y, si quieren que aparezca alguien, que me pongan a disposición a una persona de su equipo o una modelo. Si les gusta el resultado, podemos llegar a un acuerdo para manejarles las redes sociales. ¿Les interesa?";
+const MSGS = {
+ "gimnasio_meta_prueba": "¡Hola! Este es un mensaje personalizado de ejemplo para un negocio ficticio."
+};
+
+const PRIO = {Alta:0, Media:1, Baja:2};
+let done = new Set();
+try { done = new Set(JSON.parse(localStorage.getItem('prospectos-done') || '[]')); } catch (e) {}
+const save = () => { try { localStorage.setItem('prospectos-done', JSON.stringify([...done])); } catch (e) {} };
+let filt = 'Todas';
+
+const fmt = n => n.toLocaleString('es-CO');
+const ago = d => d === null ? 'nunca' : d === 0 ? 'hoy' : d === 1 ? 'ayer' : d < 60 ? `hace ${d} días` : d < 730 ? `hace ${Math.round(d/30)} meses` : `hace ${Math.round(d/365)} años`;
+
+const catSel = document.getElementById('cat');
+[...new Set(DATA.map(d=>d.c))].sort().forEach(c => catSel.add(new Option(c, c)));
+
+function render() {
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const cat = catSel.value, sort = document.getElementById('sort').value, hide = document.getElementById('hide').checked;
+  let rows = DATA.filter(d => (filt === 'Todas' || d.p === filt) && (!cat || d.c === cat) && !(hide && done.has(d.u))
+    && (!q || (d.n + ' ' + d.u + ' ' + d.prob + ' ' + d.c).toLowerCase().includes(q)));
+  rows.sort(sort === 'fol' ? (a,b)=>b.f-a.f : sort === 'stale' ? (a,b)=>(b.days ?? 1e5)-(a.days ?? 1e5) : (a,b)=>PRIO[a.p]-PRIO[b.p] || a.i-b.i);
+  const list = document.getElementById('list');
+  list.innerHTML = rows.length ? '' : '<p class="empty">Ningún negocio coincide con estos filtros.</p>';
+  for (const d of rows) {
+    const el = document.createElement('article');
+    el.className = 'row' + (done.has(d.u) ? ' done' : '');
+    el.dataset.p = d.p;
+    const pct = d.rt ? Math.round(d.r / d.rt * 100) : 0;
+    el.innerHTML = `<div class="stripe"></div><div class="inner">
+      <div>
+        <div class="name"><h2></h2><span class="pill">${d.p}</span>${d.moto ? '<span class="moto">Encaja con tu marca biker</span>' : ''}</div>
+        <a class="handle" target="_blank" rel="noopener" href="https://www.instagram.com/${encodeURIComponent(d.u)}/">@${d.u}</a>
+        <div class="meta">${d.c}</div>
+      </div>
+      <div class="text"><p><b>Problema:</b> <span class="prob"></span></p><p><b>Qué ofrecerle:</b> <span class="off"></span></p></div>
+      <div class="act">
+        <button class="toggle" type="button">${done.has(d.u) ? '✓ Contactado' : 'Marcar contactado'}</button>
+        <button class="copy" type="button">Copiar @cuenta</button>
+      </div>
+      <dl class="stats">
+        <div><dt>Seguidores</dt><dd>${fmt(d.f)}</dd></div>
+        <div><dt>Publicaciones</dt><dd>${fmt(d.posts)}</dd></div>
+        <div><dt>Última</dt><dd class="${d.days === null || d.days >= 60 ? 'stale' : ''}">${ago(d.days)}</dd></div>
+      </dl>
+      <div class="reelbar" style="grid-column:2 / -1"><span>Videos en sus últimas ${d.rt || 0}</span><i style="--w:${pct}%"></i><span>${d.r}/${d.rt}</span></div>
+      <details class="msg"><summary>Mensaje listo para enviar</summary><p class="msgtext"></p><button class="copymsg" type="button">Copiar mensaje</button></details>
+    </div>`;
+    const mt = el.querySelector('.msgtext');
+    mt.textContent = (MSGS[d.u] || '') + FIRMA;
+    const cm = el.querySelector('.copymsg');
+    cm.addEventListener('click', () => {
+      Promise.resolve().then(() => navigator.clipboard.writeText(mt.textContent)).then(() => { cm.textContent = 'Mensaje copiado'; setTimeout(()=>cm.textContent='Copiar mensaje', 1500); })
+        .catch(() => { const r = document.createRange(); r.selectNodeContents(mt); const s = getSelection(); s.removeAllRanges(); s.addRange(r); cm.textContent = 'Texto seleccionado: cópialo'; });
+    });
+    el.querySelector('h2').textContent = d.n;
+    el.querySelector('.prob').textContent = d.prob;
+    el.querySelector('.off').textContent = d.offer;
+    el.querySelector('.toggle').addEventListener('click', () => { done.has(d.u) ? done.delete(d.u) : done.add(d.u); save(); render(); });
+    const cp = el.querySelector('.copy');
+    cp.addEventListener('click', () => {
+      const t = '@' + d.u;
+      Promise.resolve().then(() => navigator.clipboard.writeText(t)).then(() => { cp.textContent = 'Copiado'; setTimeout(()=>cp.textContent='Copiar @cuenta', 1500); })
+        .catch(() => { const r = document.createRange(); r.selectNodeContents(el.querySelector('.handle')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); });
+    });
+    list.appendChild(el);
+  }
+  document.getElementById('count').textContent = `${rows.length} de ${DATA.length}`;
+  document.getElementById('s-stale').textContent = DATA.filter(d => d.days === null || d.days >= 60).length;
+  document.getElementById('s-done').textContent = done.size;
+  document.getElementById('s-alta').textContent = DATA.filter(d => d.p === 'Alta').length;
+}
+
+document.querySelectorAll('.chip[data-f]').forEach(b => b.addEventListener('click', () => {
+  filt = b.dataset.f;
+  document.querySelectorAll('.chip[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+  render();
+}));
+['q','cat','sort','hide'].forEach(id => document.getElementById(id).addEventListener(id === 'q' ? 'input' : 'change', render));
+render();
+</script>

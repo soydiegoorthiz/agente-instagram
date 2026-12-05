@@ -1,0 +1,23 @@
+# Claves y secretos
+.env
+.env.*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Contenido multimedia pesado (vídeos, audios, tomas): 13 GB, no va a GitHub
+Contenido Biker/
+*.mp4
+*.mov
+*.wav
+*.ogg
+
+# Datos reales de prospectos (privados). En informe/ejemplo/ hay versiones ficticias
+informe/prospectos.json
+informe/prospectos_yopal.csv
+informe/prospectos_yopal.html
+informe/datos/*.txt
+informe/datos/extras.json
