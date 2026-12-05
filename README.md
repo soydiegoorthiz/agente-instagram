@@ -21,3 +21,6 @@ Luego abre `informe/ejemplo/crm_yopal.html`.
 1. Copia `.env.example` a `.env` y rellena tus claves.
 2. `pip install anthropic requests python-dotenv`
 3. `python agente.py`
+
+## Licencia
+MIT (ver `LICENSE`).
